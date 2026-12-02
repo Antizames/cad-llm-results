@@ -150,7 +150,7 @@
   function ctbChart(rows) {
     const el = document.getElementById('ctb-chart');
     const COL = {'наша': 'var(--red)', 'открытая CAD-модель': 'var(--slate)', 'без обучения': 'var(--grey)'};
-    const refs = rows.filter((r) => r.group === 'по статье').sort((a, b) => a.pct - b.pct);
+    const refs = rows.filter((r) => r.group === 'по статье').sort((a, b) => b.pct - a.pct);
     const st = {metric: 'solved', all: false, refs: true, groups: new Set(Object.keys(COL))};
     const METRIC = {
       solved: {v: (r) => r.solved / r.total * 100, max: 55, title: 'решено, % из 194'},
