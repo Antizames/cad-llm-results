@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сравнение моделей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="band head">
+  <div class="wrap">
+    <span class="tab" aria-hidden="true"></span>
+    <h1>Сравнение моделей</h1>
+    <p class="lead">Дообученная Qwen3.5-4B на нашем языке решает на внешнем тесте до <b id="lead-best">—</b> задач из 194 — больше любой готовой открытой CAD-модели. На русских ТЗ она упирается не в геометрию, а в чтение свободного текста: строго описанные детали с тремя попытками — <b id="lead-strict">—</b> из 68, свободно написанные одним ответом — <b id="lead-free">—</b>.</p>
+    <div class="kpis">
+      <div class="kpi"><p class="kpi-l">Внешний тест, лучшая наша версия</p><p class="kpi-v"><span id="k-best">—</span><small> из 194</small></p><p class="kpi-n" id="k-best-n">—</p></div>
+      <div class="kpi"><p class="kpi-l">Свободный текст, незнакомые детали</p><p class="kpi-v"><span id="k-para">—</span><small> из 373</small></p><p class="kpi-n" id="k-para-n">—</p></div>
+      <div class="kpi"><p class="kpi-l">Наш главный тест, новые ТЗ</p><p class="kpi-v"><span id="k-new">—</span><small> из 80</small></p><p class="kpi-n" id="k-new-n">—</p></div>
+      <div class="kpi"><p class="kpi-l">Строгое описание, до трёх попыток</p><p class="kpi-v"><span id="k-strict">—</span><small> из 68</small></p><p class="kpi-n" id="k-strict-n">—</p></div>
+    </div>
+  </div>
+</header>
+
+<nav class="band navband" aria-label="Разделы">
+  <div class="wrap nav">
+    <a href="#ctb">Внешний тест</a><a href="#versions">Наши версии</a><a href="#text">Свободный текст</a><a href="#input">Строгий вход</a><a href="#elements">Сложность</a><a href="#base">Основа</a><a href="#links">Ссылки</a>
+  </div>
+</nav>
+
+<main>
+
+<section class="band" id="ctb">
+  <div class="wrap">
+    <h2>Внешний тест: наша 4B решает больше готовых открытых моделей</h2>
+    <p class="note">CADTestBench, 194 задачи на английском, один ответ. Решено — деталь прошла все проверки теста: габариты, объём, число элементов. Построилось — программа выполнилась и дала тело, верное или нет. Пунктир — большие модели по статье авторов теста: у них 200 задач и 10 примеров в подсказке, напрямую не сравнимо.</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Что показывать">
+        <button type="button" data-metric="solved" aria-pressed="true">Решено</button>
+        <button type="button" data-metric="built" aria-pressed="false">Построилось</button>
+        <button type="button" data-metric="prec" aria-pressed="false">Верных среди построенных</button>
+      </div>
+      <div class="chips" id="ctb-groups">
+        <button type="button" class="chip" data-group="наша" aria-pressed="true"><i style="background:var(--red)"></i>наши версии</button>
+        <button type="button" class="chip" data-group="открытая CAD-модель" aria-pressed="true"><i style="background:var(--slate)"></i>готовые открытые CAD-модели</button>
+        <button type="button" class="chip" data-group="без обучения" aria-pressed="true"><i style="background:var(--grey)"></i>Qwen3.5-4B без обучения</button>
+      </div>
+      <label class="check"><input type="checkbox" id="ctb-all"> все наши версии</label>
+      <label class="check"><input type="checkbox" id="ctb-refs" checked> GPT и Claude по статье</label>
+    </div>
+    <div class="chart" id="ctb-chart"></div>
+    <details>
+      <summary>Таблица: все модели и версии</summary>
+      <div class="tw"><table class="t" id="ctb-table"></table></div>
+    </details>
+  </div>
+</section>
+
+<section class="band alt" id="versions">
+  <div class="wrap">
+    <h2>Наши версии: прирост дали CADmium и свой генератор, дальше — в пределах шума</h2>
+    <p class="note">Все версии — Qwen3.5-4B; v1k–v1u дообучены поверх v1i. Серая полоса — разброс двух одинаковых обучений (v1n и v1n-s1 различаются только seed): разница меньше неё — не результат. Наведите на точку, чтобы увидеть, что меняли.</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Набор" id="ver-sets"></div>
+      <div class="seg" role="group" aria-label="Масштаб">
+        <button type="button" data-zoom="near" aria-pressed="true">Ближе</button>
+        <button type="button" data-zoom="full" aria-pressed="false">Вся шкала</button>
+      </div>
+    </div>
+    <div class="chart" id="ver-chart"></div>
+    <h3>Сводная таблица: решено по наборам</h3>
+    <p class="note">Цвет ячейки — доля решённых в наборе. Жирным — лучшее в столбце. Прочерк — набор на этой версии не мерили.</p>
+    <div class="tw"><table class="t heat" id="ver-table"></table></div>
+  </div>
+</section>
+
+<section class="band" id="text">
+  <div class="wrap">
+    <h2>Свободный текст в обучении поднял незнакомые детали и ничего не уронил</h2>
+    <p class="note">v1n — без свободного текста; v1s — у части примеров второй текст, составленный программой; v1u — у 12% примеров текст заменён пересказом открытой модели. Главный тест (новые ТЗ) пока не сдвинулся.</p>
+    <div class="controls"><div class="chips" id="text-legend"></div></div>
+    <div class="chart" id="text-chart"></div>
+  </div>
+</section>
+
+<section class="band alt" id="input">
+  <div class="wrap">
+    <h2>Строгое описание и несколько попыток почти снимают проблему текста</h2>
+    <p class="note">68 задач из новых ТЗ, модель v1s. Строгое описание — каждый элемент отдельным предложением, размеры в осях детали. Попытка 2 и 3 — тот же элемент другими словами, если результат не совпал. Пунктир — свободное ТЗ, один ответ.</p>
+    <div class="controls"><div class="chips" id="input-legend"></div></div>
+    <div class="chart" id="input-chart"></div>
+  </div>
+</section>
+
+<section class="band" id="elements">
+  <div class="wrap">
+    <h2>С четырёх элементов в детали доля решённых падает</h2>
+    <p class="note">Строгое описание — 90 деталей теста, модель v1s. Свободный текст — 373 детали, которых не было в обучении, модели v1n и v1u.</p>
+    <div class="controls"><div class="chips" id="el-legend"></div></div>
+    <div class="chart" id="el-chart"></div>
+  </div>
+</section>
+
+<section class="band alt" id="base">
+  <div class="wrap">
+    <h2>Основа: Qwen3.5-4B — лучшая из трёх кандидатов и до, и после обучения</h2>
+    <p class="note">Без обучения — 44 простые задачи на нашем языке, 3 примера в подсказке. Пробное дообучение — одни и те же 5000 пар «текст → CadQuery» из CAD-Coder, 242 задачи, совпадение формы.</p>
+    <div class="chart short" id="base-chart"></div>
+  </div>
+</section>
+
+<section class="band" id="links">
+  <div class="wrap">
+    <h2>Ссылки</h2>
+    <div class="tw">
+      <table class="t links">
+        <thead><tr><th>Что</th><th>Ссылки</th><th>Лицензия</th><th>Как использовали</th></tr></thead>
+        <tbody>
+          <tr><td>Qwen3.5-4B</td><td><a href="https://huggingface.co/Qwen/Qwen3.5-4B">Hugging Face</a></td><td>Apache 2.0</td><td>основа всех наших версий</td></tr>
+          <tr><td>Qwen3-VL-4B-Instruct</td><td><a href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct">Hugging Face</a></td><td>Apache 2.0</td><td>кандидат в основу</td></tr>
+          <tr><td>Qwen3.5-2B</td><td><a href="https://huggingface.co/Qwen/Qwen3.5-2B">Hugging Face</a></td><td>Apache 2.0</td><td>кандидат в основу</td></tr>
+          <tr><td>FutureCAD-7B</td><td><a href="https://huggingface.co/jhlee11/FutureCAD-7B">Hugging Face</a> · <a href="https://github.com/JohanStackk/FutureCAD">GitHub</a></td><td>Apache 2.0</td><td>сравнение</td></tr>
+          <tr><td>CAD-Coder 7B</td><td><a href="https://huggingface.co/gudo7208/CAD-Coder">Hugging Face</a> · <a href="https://github.com/gudo7208/CAD-Coder">GitHub</a></td><td>Apache 2.0</td><td>сравнение</td></tr>
+          <tr><td>Text-to-CadQuery 7B и 3B</td><td><a href="https://huggingface.co/ricemonster/Text-to-CadQuery-Qwen2.5-7B">7B</a> · <a href="https://huggingface.co/ricemonster/Text-to-CadQuery-Qwen2.5-3B">3B</a> · <a href="https://github.com/Text-to-CadQuery/Text-to-CadQuery">GitHub</a></td><td>не указана</td><td>сравнение</td></tr>
+          <tr><td>CADFS-2B</td><td><a href="https://huggingface.co/VladPyatov/CADFS-2B">Hugging Face</a></td><td>MIT</td><td>сравнение, через наш конвертер</td></tr>
+          <tr><td>cadrille 2B</td><td><a href="https://huggingface.co/maksimko123/cadrille">Hugging Face</a> · <a href="https://github.com/col14m/cadrille">GitHub</a></td><td>веса CC-BY-NC 4.0</td><td>сравнение</td></tr>
+          <tr><td>CAD-Coder, датасет</td><td><a href="https://huggingface.co/datasets/gudo7208/CAD-Coder">Hugging Face</a></td><td>Apache 2.0</td><td>пробное дообучение</td></tr>
+          <tr><td>CADFS, датасет</td><td><a href="https://huggingface.co/datasets/VladPyatov/CADFS">Hugging Face</a></td><td>CC-BY 4.0</td><td>реальные детали Onshape, переведены в наш язык</td></tr>
+          <tr><td>CADmium-ds</td><td><a href="https://huggingface.co/datasets/chandar-lab/CADmium-ds">Hugging Face</a></td><td>не указана; описания GPT-4.1</td><td>детали DeepCAD, переведены в наш язык</td></tr>
+          <tr><td>CADTestBench</td><td><a href="https://huggingface.co/datasets/dimitrismallis/CADTestBench">Hugging Face</a> · <a href="https://arxiv.org/abs/2605.07807">arXiv</a></td><td>MIT</td><td>внешний тест</td></tr>
+          <tr><td>Unsloth</td><td><a href="https://github.com/unslothai/unsloth">GitHub</a></td><td>Apache 2.0</td><td>дообучение LoRA</td></tr>
+          <tr><td>vLLM</td><td><a href="https://github.com/vllm-project/vllm">GitHub</a></td><td>Apache 2.0</td><td>запуск модели</td></tr>
+          <tr><td>CadQuery</td><td><a href="https://github.com/CadQuery/cadquery">GitHub</a></td><td>Apache 2.0</td><td>проверка геометрии</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot">Все числа на странице читаются из CSV в папке <a href="data/">data/</a> этого репозитория. Шум: одно и то же обучение с другим seed меняет сумму на 1 задачу из 80, но около 11 задач меняются местами; разницу меньше 8 из 80 результатом не считаем.</p>
+  </div>
+</section>
+
+</main>
+
+<div class="tip" id="tip" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
