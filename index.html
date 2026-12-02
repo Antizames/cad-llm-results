@@ -15,7 +15,7 @@
   <div class="wrap">
     <span class="tab" aria-hidden="true"></span>
     <h1>Сравнение моделей</h1>
-    <p class="lead">Дообученная Qwen3.5-4B на нашем языке решает на внешнем тесте до <b id="lead-best">—</b> задач из 194 — больше любой готовой открытой CAD-модели. На русских ТЗ она упирается не в геометрию, а в чтение свободного текста: строго описанные детали с тремя попытками — <b id="lead-strict">—</b> из 68, свободно написанные одним ответом — <b id="lead-free">—</b>.</p>
+    <p class="lead">Qwen3.5-4B, дообученная на нашем языке: до <b id="lead-best">—</b> из 194 на внешнем тесте. Строгое ТЗ — <b id="lead-strict">—</b> из 68, свободное — <b id="lead-free">—</b>.</p>
     <div class="kpis">
       <div class="kpi"><p class="kpi-l">Внешний тест, лучшая наша версия</p><p class="kpi-v"><span id="k-best">—</span><small> из 194</small></p><p class="kpi-n" id="k-best-n">—</p></div>
       <div class="kpi"><p class="kpi-l">Свободный текст, незнакомые детали</p><p class="kpi-v"><span id="k-para">—</span><small> из 373</small></p><p class="kpi-n" id="k-para-n">—</p></div>
@@ -35,8 +35,8 @@
 
 <section class="band" id="ctb">
   <div class="wrap">
-    <h2>Внешний тест: наша 4B решает больше готовых открытых моделей</h2>
-    <p class="note">CADTestBench, 194 задачи на английском, один ответ. Решено — деталь прошла все проверки теста: габариты, объём, число элементов. Построилось — программа выполнилась и дала тело, верное или нет. Пунктир — большие модели по статье авторов теста: у них 200 задач и 10 примеров в подсказке, напрямую не сравнимо.</p>
+    <h2>Внешний тест</h2>
+    <p class="note">CADTestBench, 194 задачи, один ответ. Пунктир — GPT и Claude по статье авторов теста, с 10 примерами в подсказке.</p>
     <div class="controls">
       <div class="seg" role="group" aria-label="Что показывать">
         <button type="button" data-metric="solved" aria-pressed="true">Решено</button>
@@ -61,8 +61,8 @@
 
 <section class="band alt" id="versions">
   <div class="wrap">
-    <h2>Наши версии: прирост дали CADmium и свой генератор, дальше — в пределах шума</h2>
-    <p class="note">Все версии — Qwen3.5-4B; v1k–v1u дообучены поверх v1i. Серая полоса — разброс двух одинаковых обучений (v1n и v1n-s1 различаются только seed): разница меньше неё — не результат. Наведите на точку, чтобы увидеть, что меняли.</p>
+    <h2>Наши версии</h2>
+    <p class="note">Серая полоса — шум: одно и то же обучение с разным seed.</p>
     <div class="controls">
       <div class="seg" role="group" aria-label="Набор" id="ver-sets"></div>
       <div class="seg" role="group" aria-label="Масштаб">
@@ -71,16 +71,15 @@
       </div>
     </div>
     <div class="chart" id="ver-chart"></div>
-    <h3>Сводная таблица: решено по наборам</h3>
-    <p class="note">Цвет ячейки — доля решённых в наборе. Жирным — лучшее в столбце. Прочерк — набор на этой версии не мерили.</p>
+    <h3>Сводная таблица</h3>
+    <p class="note">Цвет — доля решённых, жирным — лучшее в столбце.</p>
     <div class="tw"><table class="t heat" id="ver-table"></table></div>
   </div>
 </section>
 
 <section class="band" id="text">
   <div class="wrap">
-    <h2>Свободный текст в обучении поднял незнакомые детали и ничего не уронил</h2>
-    <p class="note">v1n — без свободного текста; v1s — у части примеров второй текст, составленный программой; v1u — у 12% примеров текст заменён пересказом открытой модели. Главный тест (новые ТЗ) пока не сдвинулся.</p>
+    <h2>Свободный текст в обучении</h2>
     <div class="controls"><div class="chips" id="text-legend"></div></div>
     <div class="chart" id="text-chart"></div>
   </div>
@@ -88,8 +87,8 @@
 
 <section class="band alt" id="input">
   <div class="wrap">
-    <h2>Строгое описание и несколько попыток почти снимают проблему текста</h2>
-    <p class="note">68 задач из новых ТЗ, модель v1s. Строгое описание — каждый элемент отдельным предложением, размеры в осях детали. Попытка 2 и 3 — тот же элемент другими словами, если результат не совпал. Пунктир — свободное ТЗ, один ответ.</p>
+    <h2>Строгое описание и попытки</h2>
+    <p class="note">68 задач, модель v1s.</p>
     <div class="controls"><div class="chips" id="input-legend"></div></div>
     <div class="chart" id="input-chart"></div>
   </div>
@@ -97,8 +96,7 @@
 
 <section class="band" id="elements">
   <div class="wrap">
-    <h2>С четырёх элементов в детали доля решённых падает</h2>
-    <p class="note">Строгое описание — 90 деталей теста, модель v1s. Свободный текст — 373 детали, которых не было в обучении, модели v1n и v1u.</p>
+    <h2>Сложность детали</h2>
     <div class="controls"><div class="chips" id="el-legend"></div></div>
     <div class="chart" id="el-chart"></div>
   </div>
@@ -106,8 +104,7 @@
 
 <section class="band alt" id="base">
   <div class="wrap">
-    <h2>Основа: Qwen3.5-4B — лучшая из трёх кандидатов и до, и после обучения</h2>
-    <p class="note">Без обучения — 44 простые задачи на нашем языке, 3 примера в подсказке. Пробное дообучение — одни и те же 5000 пар «текст → CadQuery» из CAD-Coder, 242 задачи, совпадение формы.</p>
+    <h2>Выбор основы</h2>
     <div class="chart short" id="base-chart"></div>
   </div>
 </section>
@@ -137,7 +134,7 @@
         </tbody>
       </table>
     </div>
-    <p class="foot">Все числа на странице читаются из CSV в папке <a href="data/">data/</a> этого репозитория. Шум: одно и то же обучение с другим seed меняет сумму на 1 задачу из 80, но около 11 задач меняются местами; разницу меньше 8 из 80 результатом не считаем.</p>
+    <p class="foot">Данные — CSV в папке <a href="https://github.com/Antizames/cad-llm-results/tree/main/data">data/</a>.</p>
   </div>
 </section>
 

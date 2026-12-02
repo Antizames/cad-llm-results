@@ -135,13 +135,13 @@
     const strict3 = m('Строгое описание, вся деталь', 3), free1 = m('Свободное ТЗ, вся деталь', 1);
     setText('lead-best', best.solved);
     setText('k-best', best.solved);
-    setText('k-best-n', `${best.id}. Лучшая готовая открытая, FutureCAD-7B, — ${fc.solved}`);
+    setText('k-best-n', `${best.id}. FutureCAD-7B — ${fc.solved}`);
     setText('k-para', V.v1u.para);
-    setText('k-para-n', `v1u. Без свободного текста в обучении (v1n) — ${V.v1n.para}`);
+    setText('k-para-n', `v1u. У v1n — ${V.v1n.para}`);
     setText('k-new', V.v1u.new_tz);
-    setText('k-new-n', `v1u. У v1n — ${V.v1n.new_tz}, у её повтора с другим seed — ${V['v1n-s1'].new_tz}`);
+    setText('k-new-n', `v1u. У v1n — ${V.v1n.new_tz}`);
     setText('k-strict', strict3);
-    setText('k-strict-n', `v1s. Свободное ТЗ, один ответ — ${free1}`);
+    setText('k-strict-n', `Свободное ТЗ — ${free1}`);
     setText('lead-strict', strict3);
     setText('lead-free', free1);
   }
