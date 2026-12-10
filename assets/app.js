@@ -136,12 +136,14 @@
     const bestPara = d3.greatest(ver.filter((r) => r.para != null), (r) => r.para);
     const bestNew = d3.greatest(ver.filter((r) => r.new_tz != null), (r) => r.new_tz);
     setText('lead-best', best.solved);
+    setText('lead-new', bestNew.new_tz);
+    setText('lead-para', bestPara.para);
     setText('k-best', best.solved);
     setText('k-best-n', `${best.id}. FutureCAD-7B — ${fc.solved}`);
     setText('k-para', bestPara.para);
     setText('k-para-n', `${bestPara.id}. У v1u — ${V.v1u.para}, у v1n — ${V.v1n.para}`);
     setText('k-new', bestNew.new_tz);
-    setText('k-new-n', `${bestNew.id}. Плато v1n…v1u — ${V.v1u.new_tz}`);
+    setText('k-new-n', `${bestNew.id} (жадный v1v — ${V.v1v ? V.v1v.new_tz : '—'}, плато v1u — ${V.v1u.new_tz})`);
     setText('k-strict', strict3);
     setText('k-strict-n', `Свободное ТЗ — ${free1}`);
     setText('lead-strict', strict3);
@@ -228,6 +230,7 @@
   // ---------- версии ----------
   const SETS = [
     {k: 'new_tz', l: 'Новые ТЗ', of: 'new_tz_of'},
+    {k: 'hstrict', l: 'Живые строгие ТЗ', of: 'hstrict_of'},
     {k: 'ctb', l: 'CADTestBench', of: 'ctb_of'},
     {k: 'para', l: 'Свободный текст', of: 'para_of'},
     {k: 'human1', l: 'Вручную, набор 1', of: 'human1_of'},
@@ -357,7 +360,9 @@
       b.addEventListener('click', () => { if (toggle(b, on, m.id)) draw(true); });
     });
     const V = Object.fromEntries(ver.map((r) => [r.id, r]));
-    const sets = [SETS[2], SETS[3], SETS[4], SETS[0], SETS[5], SETS[1]];
+    const sets = ['para', 'human1', 'human2', 'new_tz', 'hstrict', 'gen', 'ctb']
+      .map((k) => SETS.find((s) => s.k === k))
+      .filter(Boolean);
     function draw(anim) {
       const W = el.clientWidth, ms = MODELS.filter((m) => on.has(m.id));
       d3.select(el).selectAll('*').remove();
@@ -530,7 +535,7 @@
 
   // ---------- загрузка ----------
   const names = ['ctb', 'versions', 'input_modes', 'elements', 'base'];
-  Promise.all(names.map((n) => d3.csv(`data/${n}.csv`, d3.autoType)))
+  Promise.all(names.map((n) => d3.csv(`data/${n}.csv?v=20261210b`, d3.autoType)))
     .then(([ctb, ver, modes, els, base]) => {
       kpis(ctb, ver, modes);
       ctbChart(ctb);
