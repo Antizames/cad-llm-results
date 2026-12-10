@@ -133,13 +133,15 @@
     const V = Object.fromEntries(ver.map((r) => [r.id, r]));
     const m = (mode, a) => (modes.find((r) => r.mode === mode && r.attempts === a) || {}).solved;
     const strict3 = m('Строгое описание, вся деталь', 3), free1 = m('Свободное ТЗ, вся деталь', 1);
+    const bestPara = d3.greatest(ver.filter((r) => r.para != null), (r) => r.para);
+    const bestNew = d3.greatest(ver.filter((r) => r.new_tz != null), (r) => r.new_tz);
     setText('lead-best', best.solved);
     setText('k-best', best.solved);
     setText('k-best-n', `${best.id}. FutureCAD-7B — ${fc.solved}`);
-    setText('k-para', V.v1u.para);
-    setText('k-para-n', `v1u. У v1n — ${V.v1n.para}`);
-    setText('k-new', V.v1u.new_tz);
-    setText('k-new-n', `v1u. У v1n — ${V.v1n.new_tz}`);
+    setText('k-para', bestPara.para);
+    setText('k-para-n', `${bestPara.id}. У v1u — ${V.v1u.para}, у v1n — ${V.v1n.para}`);
+    setText('k-new', bestNew.new_tz);
+    setText('k-new-n', `${bestNew.id}. Плато v1n…v1u — ${V.v1u.new_tz}`);
     setText('k-strict', strict3);
     setText('k-strict-n', `Свободное ТЗ — ${free1}`);
     setText('lead-strict', strict3);
@@ -345,7 +347,8 @@
     const MODELS = [
       {id: 'v1n', c: 'var(--grey)', l: 'v1n: без свободного текста'},
       {id: 'v1s', c: 'var(--slate)', l: 'v1s: шаблонный второй текст'},
-      {id: 'v1u', c: 'var(--red)', l: 'v1u: свободный текст'},
+      {id: 'v1u', c: 'var(--amber)', l: 'v1u: свободный текст'},
+      {id: 'v1v', c: 'var(--red)', l: 'v1v: + приёмы v1.4, патчи и Gated DeltaNet'},
     ];
     const on = new Set(MODELS.map((m) => m.id));
     MODELS.forEach((m) => {
@@ -477,6 +480,7 @@
       series: [
         mk('s3', 'строгое описание, до 3 попыток', 'var(--red)', 'strict_3', 'strict_n'),
         mk('s1', 'строгое описание, 1 попытка', 'var(--red)', 'strict_1', 'strict_n', true),
+        mk('v', 'свободный текст, v1v', 'var(--amber)', 'free_v1v', 'free_n'),
         mk('u', 'свободный текст, v1u', 'var(--slate)', 'free_v1u', 'free_n'),
         mk('n', 'свободный текст, v1n', 'var(--grey)', 'free_v1n', 'free_n'),
       ],
