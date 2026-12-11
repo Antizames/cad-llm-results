@@ -143,7 +143,7 @@
     setText('k-para', bestPara.para);
     setText('k-para-n', `${bestPara.id}. У v1u — ${V.v1u.para}, у v1n — ${V.v1n.para}`);
     setText('k-new', bestNew.new_tz);
-    setText('k-new-n', `${bestNew.id} (жадный v1v — ${V.v1v ? V.v1v.new_tz : '—'}, плато v1u — ${V.v1u.new_tz})`);
+    setText('k-new-n', `${bestNew.id} (жадный @1 — ${V['v1w-dpo'] ? V['v1w-dpo'].new_tz : '—'}, плато v1u — ${V.v1u.new_tz})`);
     setText('k-strict', strict3);
     setText('k-strict-n', `Свободное ТЗ — ${free1}`);
     setText('lead-strict', strict3);
@@ -349,9 +349,9 @@
     const el = document.getElementById('text-chart'), leg = document.getElementById('text-legend');
     const MODELS = [
       {id: 'v1n', c: 'var(--grey)', l: 'v1n: без свободного текста'},
-      {id: 'v1s', c: 'var(--slate)', l: 'v1s: шаблонный второй текст'},
-      {id: 'v1u', c: 'var(--amber)', l: 'v1u: свободный текст'},
-      {id: 'v1v', c: 'var(--red)', l: 'v1v: + приёмы v1.4, патчи и Gated DeltaNet'},
+      {id: 'v1u', c: 'var(--slate)', l: 'v1u: свободный текст (1 автор)'},
+      {id: 'v1v', c: 'var(--amber)', l: 'v1v: + приёмы v1.4, патчи и Gated DeltaNet'},
+      {id: 'v1w-dpo', c: 'var(--red)', l: 'v1w-dpo: + пересказы 35B, справка дерева и DPO'},
     ];
     const on = new Set(MODELS.map((m) => m.id));
     MODELS.forEach((m) => {
@@ -535,7 +535,7 @@
 
   // ---------- загрузка ----------
   const names = ['ctb', 'versions', 'input_modes', 'elements', 'base'];
-  Promise.all(names.map((n) => d3.csv(`data/${n}.csv?v=20261210b`, d3.autoType)))
+  Promise.all(names.map((n) => d3.csv(`data/${n}.csv?v=20261211a`, d3.autoType)))
     .then(([ctb, ver, modes, els, base]) => {
       kpis(ctb, ver, modes);
       ctbChart(ctb);
