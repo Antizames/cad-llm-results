@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261212a">
+<link rel="stylesheet" href="assets/style.css?v=20261213a">
 </head>
 <body>
 
@@ -27,7 +27,7 @@
 
 <nav class="band navband" aria-label="Разделы">
   <div class="wrap nav">
-    <a href="#ctb">Внешний тест</a><a href="#versions">Наши версии</a><a href="#text">Свободный текст</a><a href="#input">Строгий вход</a><a href="#elements">Сложность</a><a href="#base">Основа</a><a href="#links">Ссылки</a>
+    <a href="#ctb">Внешний тест</a><a href="#versions">Наши версии</a><a href="#astra">Сравнение с GPT-6.3</a><a href="#text">Свободный текст</a><a href="#input">Строгий вход</a><a href="#elements">Сложность</a><a href="#base">Основа</a><a href="#links">Ссылки</a>
   </div>
 </nav>
 
@@ -109,7 +109,92 @@
   </div>
 </section>
 
-<section class="band" id="links">
+<section class="band" id="astra">
+  <div class="wrap">
+    <h2>Сравнение с облачным агентом в SolidWorks (GPT-6.3 Astra) и конвейер Agent v2</h2>
+    <p class="note">Прямое сравнение на реальных прикладных задачах из теста <code>Board_Case</code>: облачный агент GPT-6.3 Astra (Codex + COM API, интернет) против нашей локальной 4B (<code>v1x-dpo</code> → <code>v1y-svc</code>) и локального мультимодального конвейера <b>Agent v2</b> (<code>Qwen3.6-35B-A3B-VL</code> + <code>qwen3.5-4b-v1y</code> + OCCT, всего 9,0 ГБ VRAM на одной RTX 5070 12 ГБ, 100% офлайн).</p>
+    <div class="tw">
+      <table class="t">
+        <thead>
+          <tr>
+            <th>Прикладная задача (вход)</th>
+            <th>Старая 4B (<code>v1x-dpo-svc</code>)</th>
+            <th>Новая 4B (<code>v1y-svc</code>, 1 проход)</th>
+            <th>Локальный <code>Agent v2</code> (35B-VL + <code>v1y</code>)</th>
+            <th>GPT-6.3 Astra (облако + COM API)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Фланец</b> (100×60×8, R8, Ø32, Ø18, 4×Ø7, 1×45°) + правка 100→110 мм</td>
+            <td><b>IoU = 1,000</b> (strict), 2,5 с + правка 1,1 с</td>
+            <td><b>IoU = 1,000</b> (strict), <b>2,6 с</b></td>
+            <td><b>IoU = 1,000</b> (strict)</td>
+            <td>Построено в SW, <b>6 мин 13 с</b> (142× медленнее)</td>
+          </tr>
+          <tr>
+            <td><b>Крышка корпуса <code>02_Cover</code></b> (рёбра + асимметричные отв., против <code>02_Cover.STEP</code>)</td>
+            <td>IoU = 0,993 (4 отв. смещены в <code>corners</code>) → 1,000 после правки</td>
+            <td><b>IoU = 1,000</b> (strict, объём 0,00%), <b>3,6 с</b></td>
+            <td>Свободный пересказ без координат рёбер: <b>IoU = 0,966</b> (95 с)</td>
+            <td>Эталон <code>02_Cover.STEP</code> (часть 13,5 мин сессии)</td>
+          </tr>
+          <tr>
+            <td><b>93-гранный корпус <code>01_Tray</code></b> (стойки платы + угловые + GX12 + USB + DC, против <code>01_Tray.STEP</code>)</td>
+            <td>Отказ (<code>IoU = 0,000</code> в 1 промпт; 0,857 за 4 шага)</td>
+            <td><b>IoU = 0,9999</b> (объём −0,01%), <b>9,4 с</b>!</td>
+            <td><b>IoU = 0,9999</b> (объём −0,01%), <b>75 с</b></td>
+            <td>Эталон <code>01_Tray.STEP</code> (окно USB смещено влево)</td>
+          </tr>
+          <tr>
+            <td><b>Чистый скриншот</b> (размеры только на картинке, без текста ТЗ)</td>
+            <td>0% (нет зрения)</td>
+            <td>0% (только текст)</td>
+            <td><b>IoU = 0,955</b> (100×60×16, 136 с)</td>
+            <td>Умеет (облачный VLM)</td>
+          </tr>
+          <tr>
+            <td><b>Чтение готового <code>.STEP</code> + модификация</b> (толщина 3→4 мм, отв. Ø3,6→Ø4,5)</td>
+            <td>0% (не читает <code>.STEP</code>)</td>
+            <td>0% (только текст)</td>
+            <td><b>IoU = 1,000 (strict)</b>, 115,5×100×6 мм (инспектор OCCT 0 VRAM)</td>
+            <td>Умеет через COM API</td>
+          </tr>
+          <tr>
+            <td><b>Двухдетальный корпус по видам платы</b> (<code>Tray</code> + <code>Cover</code> за 1 запрос)</td>
+            <td>Честный отказ за 0,28 с (только 1 деталь)</td>
+            <td>Честный отказ за 0,43 с</td>
+            <td><b>2/2 построены за 4 мин 04 с</b>: <b>Tray IoU = 0,9936</b> + <b>Cover IoU = 1,0000</b></td>
+            <td>37-комп. сборка за <b>13 мин 31 с</b> (3,3× медленнее; фикс по XYZ без Mates)</td>
+          </tr>
+          <tr>
+            <td><b>Контур безопасности и железо</b></td>
+            <td>100% офлайн, ~7,5 ГБ VRAM, Apache 2.0</td>
+            <td>100% офлайн, ~6,0 ГБ VRAM, Apache 2.0</td>
+            <td><b>100% офлайн, 9,0 ГБ VRAM</b> (одна RTX 5070), Apache 2.0</td>
+            <td>Облако OpenAI (отправка КД наружу), платный API, доступ агента к ОС</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px;">
+      <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;">
+        <img src="assets/img/astra_board_inside.jpg?v=20261213a" alt="GPT-6.3 Astra Board_Case" style="width:100%;height:auto;border-radius:4px;display:block;">
+        <figcaption style="font-size:12px;color:#475569;margin-top:8px;"><b>Эталон GPT-6.3 Astra (13,5 мин, облако):</b> 37-компонентная сборка <code>Board_Case</code> в SolidWorks (без сопряжений Mates, окно USB-B смещено влево).</figcaption>
+      </figure>
+      <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;">
+        <img src="assets/img/v1y_tray_oneshot.jpg?v=20261213a" alt="Локальная 4B v1y-svc 01_Tray" style="width:100%;height:auto;border-radius:4px;display:block;">
+        <figcaption style="font-size:12px;color:#475569;margin-top:8px;"><b>Наша 4B <code>v1y-svc</code> за 9,4 с (1 промпт, офлайн):</b> весь 93-гранный корпус <code>01_Tray</code> с <b>IoU = 0,9999</b> и объёмом 78 889 против 78 899 мм³ (−0,01%).</figcaption>
+      </figure>
+      <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;">
+        <img src="assets/img/agent_v2_t3_step_mod.jpg?v=20261213a" alt="Локальный Agent v2 чтение STEP и модификация" style="width:100%;height:auto;border-radius:4px;display:block;">
+        <figcaption style="font-size:12px;color:#475569;margin-top:8px;"><b>Локальный <code>Agent v2</code> (чтение <code>.STEP</code> + правка):</b> <code>02_Cover.STEP</code> → увеличены толщина 3→4 мм и отв. Ø3,6→Ø4,5, <b>IoU = 1,0000 (strict)</b>.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="links">
   <div class="wrap">
     <h2>Ссылки</h2>
     <div class="tw">
@@ -143,7 +228,7 @@
 </main>
 
 <div class="tip" id="tip" hidden></div>
-<script src="assets/d3.min.js?v=20261212a"></script>
-<script src="assets/app.js?v=20261212a"></script>
+<script src="assets/d3.min.js?v=20261213a"></script>
+<script src="assets/app.js?v=20261213a"></script>
 </body>
 </html>
