@@ -168,6 +168,20 @@
             <td>37-комп. сборка за <b>13 мин 31 с</b> (3,3× медленнее; фикс по XYZ без Mates)</td>
           </tr>
           <tr>
+            <td><b>Многотельная деталь <code>merge=no</code></b> (<code>Tray + Cover</code> в одном <code>.SLDPRT</code>)</td>
+            <td>Нет</td>
+            <td><b>Да</b>: 2 тела в единой СК за <b>39 с</b> в SolidWorks (<code>IoU = 0,9999</code>, объём −0,01%, 0 ошибок координат)</td>
+            <td><b>Да</b> (готово к <code>Save Bodies</code>)</td>
+            <td>Нет (делает раздельно без Mates)</td>
+          </tr>
+          <tr>
+            <td><b>Точность координат <code>.STEP</code> из SolidWorks</b></td>
+            <td>—</td>
+            <td><b>0,0000 мм</b> по всем 21+4 цилиндрам и 4 рёбрам (<code>0</code> коллизий в SW)</td>
+            <td><b>0,0000 мм</b> через <code>geom_inspect</code></td>
+            <td>Окно USB-B смещено влево, нет Mates</td>
+          </tr>
+          <tr>
             <td><b>Контур безопасности и железо</b></td>
             <td>100% офлайн, ~7,5 ГБ VRAM, Apache 2.0</td>
             <td>100% офлайн, ~6,0 ГБ VRAM, Apache 2.0</td>
@@ -179,16 +193,28 @@
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px;">
       <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;">
-        <img src="assets/img/astra_board_inside.jpg?v=20261213a" alt="GPT-6.3 Astra Board_Case" style="width:100%;height:auto;border-radius:4px;display:block;">
-        <figcaption style="font-size:12px;color:#475569;margin-top:8px;"><b>Эталон GPT-6.3 Astra (13,5 мин, облако):</b> 37-компонентная сборка <code>Board_Case</code> в SolidWorks (без сопряжений Mates, окно USB-B смещено влево).</figcaption>
+        <img src="assets/img/cmp_astra_inside.jpg?v=20261214a" alt="GPT-6.3 Astra Board_Case Inside" style="width:100%;height:auto;border-radius:4px;display:block;">
+        <figcaption style="font-size:12px;color:#475569;margin-top:8px;"><b>GPT-6.3 Astra (13,5 мин, облако):</b> 37-комп. сборка <code>Board_Case</code> в SolidWorks (фикс по XYZ без Mates, окно USB-B смещено влево).</figcaption>
       </figure>
       <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;">
-        <img src="assets/img/v1y_tray_oneshot.jpg?v=20261213a" alt="Локальная 4B v1y-svc 01_Tray" style="width:100%;height:auto;border-radius:4px;display:block;">
-        <figcaption style="font-size:12px;color:#475569;margin-top:8px;"><b>Наша 4B <code>v1y-svc</code> за 9,4 с (1 промпт, офлайн):</b> весь 93-гранный корпус <code>01_Tray</code> с <b>IoU = 0,9999</b> и объёмом 78 889 против 78 899 мм³ (−0,01%).</figcaption>
+        <img src="assets/img/cmp_v1y_inside.jpg?v=20261214a" alt="Наша v1y сборка в SolidWorks без крышки" style="width:100%;height:auto;border-radius:4px;display:block;">
+        <figcaption style="font-size:12px;color:#475569;margin-top:8px;"><b>Наша <code>v1y</code> в живом SolidWorks (~1,5 мин суммарно, офлайн):</b> корпус <code>01_Tray_v1y</code> (<b>IoU=0,9999</b>) + плата <code>Test_board</code>, ошибка координат <b>0,000 мм</b>, <b>0</b> пересечений.</figcaption>
       </figure>
       <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;">
-        <img src="assets/img/agent_v2_t3_step_mod.jpg?v=20261213a" alt="Локальный Agent v2 чтение STEP и модификация" style="width:100%;height:auto;border-radius:4px;display:block;">
-        <figcaption style="font-size:12px;color:#475569;margin-top:8px;"><b>Локальный <code>Agent v2</code> (чтение <code>.STEP</code> + правка):</b> <code>02_Cover.STEP</code> → увеличены толщина 3→4 мм и отв. Ø3,6→Ø4,5, <b>IoU = 1,0000 (strict)</b>.</figcaption>
+        <img src="assets/img/cmp_v1y_top.jpg?v=20261214a" alt="Наша v1y вид сверху соосность платы" style="width:100%;height:auto;border-radius:4px;display:block;">
+        <figcaption style="font-size:12px;color:#475569;margin-top:8px;"><b>Вид сверху в SolidWorks:</b> все 4 отверстия платы точно соосны стойкам корпуса, 4×GX12 и окно USB-B совпадают с эталоном до <b>0,000 мм</b>.</figcaption>
+      </figure>
+      <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;">
+        <img src="assets/img/cmp_v1y_closed.jpg?v=20261214a" alt="Наша v1y в сборе с 3 реальными Mates" style="width:100%;height:auto;border-radius:4px;display:block;">
+        <figcaption style="font-size:12px;color:#475569;margin-top:8px;"><b>В сборе с крышкой (3 реальных сопряжения Mates):</b> <code>02_Cover_v1y</code> (<b>IoU=1,0000</b>) полностью определена сопряжениями SolidWorks.</figcaption>
+      </figure>
+      <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;">
+        <img src="assets/img/cmp_v1y_multibody.jpg?v=20261214a" alt="Многотельная деталь Board_Case_Multibody.SLDPRT" style="width:100%;height:auto;border-radius:4px;display:block;">
+        <figcaption style="font-size:12px;color:#475569;margin-top:8px;"><b>Многотельная деталь DSL v1.5 (<code>merge=no</code>):</b> корпус и крышка как 2 твёрдых тела в единой СК одного <code>.SLDPRT</code> за <b>39 с</b> в SolidWorks.</figcaption>
+      </figure>
+      <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;">
+        <img src="assets/img/agent_v2_t3_step_mod.jpg?v=20261214a" alt="Локальный Agent v2 чтение STEP и модификация" style="width:100%;height:auto;border-radius:4px;display:block;">
+        <figcaption style="font-size:12px;color:#475569;margin-top:8px;"><b>Локальный <code>Agent v2</code> (чтение <code>.STEP</code> + правка):</b> <code>02_Cover.STEP</code> → толщина 3→4 мм и отв. Ø3,6→Ø4,5, <b>IoU = 1,0000 (strict)</b>.</figcaption>
       </figure>
     </div>
   </div>
