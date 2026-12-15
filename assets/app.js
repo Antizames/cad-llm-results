@@ -535,7 +535,7 @@
 
   // ---------- загрузка ----------
   const names = ['ctb', 'versions', 'input_modes', 'elements', 'base'];
-  Promise.all(names.map((n) => d3.csv(`data/${n}.csv?v=20261214b`, d3.autoType)))
+  Promise.all(names.map((n) => d3.csv(`data/${n}.csv?v=20261215a`, d3.autoType)))
     .then(([ctb, ver, modes, els, base]) => {
       kpis(ctb, ver, modes);
       ctbChart(ctb);
