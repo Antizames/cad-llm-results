@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>SolidWorks · Результаты испытаний за декабрь 2026</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='%23105fc1' stroke-width='4' d='M5 21V13M12 21V8M19 21V3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/metrics.css?v=4">
-  <script src="assets/metrics.js?v=4" defer></script>
+  <link rel="stylesheet" href="assets/metrics.css?v=5">
+  <script src="assets/metrics.js?v=5" defer></script>
 </head>
 <body>
   <header>
@@ -105,10 +105,43 @@ set h2.d = 9.5</code></pre>
         </ol>
         <p>В испытании SolidWorks построил исходный фланец за 1,90 с. Построение изменённого фланца заняло 1,94 с. Оба замера относятся к готовым планам. Время ответа модели в них не входит.</p>
       </details>
+      <details id="dsl-probe">
+        <summary>Почему одинаковые детали меняются по-разному</summary>
+        <p>В пластине B09 есть четыре сквозных отверстия Ø6 мм. При толщине 7 мм обе программы дают одну и ту же форму.</p>
+        <p>Проверьте обе программы. Увеличьте толщину пластины до 9 мм. На схеме показан разрез одного отверстия.</p>
+        <div class="dsl-top">
+          <h3>Толщина пластины</h3>
+          <div role="group" aria-label="Толщина пластины">
+            <button type="button" data-mm="7" aria-pressed="true">7 мм</button>
+            <button type="button" data-mm="9" aria-pressed="false">9 мм</button>
+          </div>
+        </div>
+        <div class="probe-pair">
+          <figure>
+            <code>depth=thru</code>
+            <svg viewBox="0 0 24 12" aria-hidden="true">
+              <path id="probe-through" fill="#dceafb" stroke="#254663" stroke-width=".18"/>
+              <path d="M12 .2V11.8" stroke="#254663" stroke-width=".1" stroke-dasharray="2 .5 .3 .5"/>
+            </svg>
+            <figcaption>Сквозное отверстие</figcaption>
+          </figure>
+          <figure>
+            <code>depth=7</code>
+            <svg viewBox="0 0 24 12" aria-hidden="true">
+              <path id="probe-fixed" fill="#dceafb" stroke="#254663" stroke-width=".18"/>
+              <rect id="probe-floor" x="9" y="8" width="6" height="0" fill="#ffc875"/>
+              <path d="M12 .2V11.8" stroke="#254663" stroke-width=".1" stroke-dasharray="2 .5 .3 .5"/>
+            </svg>
+            <figcaption id="probe-label">Сквозное отверстие</figcaption>
+          </figure>
+        </div>
+        <p id="probe-result" aria-live="polite"></p>
+        <p>При проверке такой правки система меняет толщину на копиях пластины. Если результат различается, инженер видит предупреждение. Он выбирает вид отверстия.</p>
+      </details>
       <details>
         <summary>Какие ошибки остаются после проверки</summary>
         <p>Модель может указать неверный размер в допустимой команде. Тогда SolidWorks точно выполнит ошибочный план.</p>
-        <p>Например, сместим два отверстия симметрично к центру пластины. Межосевое расстояние уменьшится. Объём, площадь и центр масс останутся прежними. Инженеру нужно проверить расстояние по заданию.</p>
+        <p>Например, сместим два отверстия симметрично к центру пластины. Межосевое расстояние уменьшится. Объём, площадь и центр масс останутся прежними. Если в задании есть однозначные координаты, система может проверить центры отверстий и предложить исправление. Инженер сверяет результат с заданием.</p>
         <p>Имена операций действуют внутри программы. После ручной правки в SolidWorks инженер должен сверить документ с программой перед следующей правкой.</p>
       </details>
     </article>
@@ -128,6 +161,22 @@ set h2.d = 9.5</code></pre>
         </tbody>
       </table>
       <p class="summary-note">В сериях B и C система предложила 7 неверных решений. В 3 случаях она не построила деталь. После доработки все 24 плана прошли повторную проверку.</p>
+
+      <details id="summary-replay">
+        <summary>19.12 · Проверка 373 программ дала ещё 11 верных решений</summary>
+        <p>Для каждого задания мы взяли один сохранённый ответ рабочей модели. Мы изменили проверку и исправление программ. Веса модели остались прежними.</p>
+        <table class="summary-grid times">
+          <thead><tr><th scope="col">Результат</th><th scope="col">До</th><th scope="col">После</th></tr></thead>
+          <tbody>
+            <tr><td>Верное решение</td><td>323</td><td>334</td></tr>
+            <tr><td>Проверка пропустила ошибку</td><td>32</td><td>26</td></tr>
+            <tr><td>Система остановила построение</td><td>18</td><td>13</td></tr>
+          </tbody>
+        </table>
+        <p>Во всех 11 случаях система исправила положение отверстий. До правки она пропускала 6 ошибок и останавливала 5 построений. Все 323 верных решения сохранились.</p>
+        <p>Задания уже знакомы разработчикам. Эти числа показывают эффект доработки на <a href="#para">сохранённых ответах</a>. Результат на новых чертежах пока неизвестен.</p>
+        <p>Мы также сравнили формы двух версий модели на CADTestBench. В 38 заданиях тела совпали. В 9 из них обе версии ошиблись.</p>
+      </details>
 
       <div class="summary-columns">
         <section>

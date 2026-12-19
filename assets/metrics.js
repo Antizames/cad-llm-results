@@ -92,7 +92,8 @@
       points:para.map((r,i)=>[tick(r,i),r[3]]),total:373,step:75,
       header:['Дата','Модель','Изменение','Верно','Доля верных'],numeric:3,
       rows:para.map(([d,v,c,a],i)=>[tick(para[i],i),v,c,a,pct(a,373)]),
-      note:'Тест содержит описания деталей вне набора обучения. На 02.12 показаны версии до¹ и после² добавления свободных формулировок.'
+      note:'Тест содержит описания деталей вне набора обучения. На 02.12 показаны версии до¹ и после² добавления свободных формулировок.',
+      extra:'<a href="#summary">19.12 · Повторная проверка 373 программ. С 323 до 334 верных решений →</a>'
     },
     geometry:{
       title:'19.12 · Проверка геометрии на 80 заданиях',legend:['До исправлений','После исправлений'],
@@ -199,6 +200,25 @@
     b.addEventListener('click',()=>flange(b.dataset.version));
   }
   flange('before');
+  function plate(mm){
+    for(const b of document.querySelectorAll('[data-mm]')){
+      b.setAttribute('aria-pressed',String(Number(b.dataset.mm)===mm));
+    }
+    const bottom=1+mm;
+    const open='M1 1H9V'+bottom+'H1ZM15 1H23V'+bottom+'H15Z';
+    const blind=mm>7;
+    $('#probe-through').setAttribute('d',open);
+    $('#probe-fixed').setAttribute('d',blind?'M1 1H9V8H15V1H23V'+bottom+'H1Z':open);
+    $('#probe-floor').setAttribute('height',mm-7);
+    $('#probe-label').textContent=blind?'Глухое отверстие':'Сквозное отверстие';
+    $('#probe-result').textContent=blind
+      ? 'Под каждым отверстием во второй пластине осталось дно толщиной 2 мм. Разность объёмов двух пластин — 226,2 мм³.'
+      : 'Обе пластины имеют сквозные отверстия. Разность объёмов — 0 мм³.';
+  }
+  for(const b of document.querySelectorAll('[data-mm]')){
+    b.addEventListener('click',()=>plate(Number(b.dataset.mm)));
+  }
+  plate(7);
   function render(){
     const key=location.hash.slice(1);
     const redirect={ctb:'archive.html#ctb',versions:'archive.html#versions',text:'archive.html#text',elements:'archive.html#elements',base:'archive.html#base',input:'archive.html#input',links:'archive.html#links',astra:'archive.html#astra',examples:'parts.html'};
