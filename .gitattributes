@@ -1,0 +1,3 @@
+# Keep the original STEP bytes for comparison with data/report.json.
+*.step binary
+*.woff2 binary

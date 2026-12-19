@@ -1,0 +1,574 @@
+{
+  "date": "2026-12-19",
+  "series": {
+    "field": {
+      "initial": {
+        "correct": 6,
+        "measured": 1,
+        "no_build": 2,
+        "wrong": 4
+      },
+      "after_changes": {
+        "correct": 12,
+        "measured": 12
+      },
+      "cases": [
+        {
+          "id": "b01",
+          "kind": "gen",
+          "family": "adjuster_plate",
+          "size_mm": [
+            136.0,
+            68.0,
+            9.0
+          ],
+          "volume_mm3": 71971.42314272247,
+          "probes": 8,
+          "step_iou": 1.0,
+          "step_sha256": "628de2564195a75c792b0435fe27d1f2166ad22826b15c45d3e1f5bd767d55a6",
+          "initial": "correct",
+          "after_changes": "correct"
+        },
+        {
+          "id": "b02",
+          "kind": "gen",
+          "family": "carriage",
+          "size_mm": [
+            112.0,
+            74.0,
+            14.0
+          ],
+          "volume_mm3": 99683.90073798595,
+          "probes": 10,
+          "step_iou": 1.0,
+          "step_sha256": "3d7a917f154d0df857414b5a0320dbb97cc9910fe079ef62b643e59e453133d7",
+          "initial": "correct",
+          "after_changes": "correct"
+        },
+        {
+          "id": "b03",
+          "kind": "gen",
+          "family": "pivot_bar",
+          "size_mm": [
+            136.0,
+            34.0,
+            11.0
+          ],
+          "volume_mm3": 44708.43085885889,
+          "probes": 6,
+          "step_iou": 1.0,
+          "step_sha256": "8347b04e4a3923e9f1778eeaa572d05995c997b9495a2381f66317e4eda7e9cb",
+          "initial": "no_build",
+          "after_changes": "correct"
+        },
+        {
+          "id": "b04",
+          "kind": "gen",
+          "family": "web_plate",
+          "size_mm": [
+            116.0,
+            8.0,
+            88.0
+          ],
+          "volume_mm3": 39122.97359644714,
+          "probes": 7,
+          "step_iou": 1.0,
+          "step_sha256": "c96d3d018cd2e81467a381473fd15d3020191f83c85382295e2793c83e2024f9",
+          "initial": "wrong",
+          "after_changes": "correct"
+        },
+        {
+          "id": "b05",
+          "kind": "gen",
+          "family": "stepped_sleeve",
+          "size_mm": [
+            56.0,
+            56.0,
+            66.0
+          ],
+          "volume_mm3": 77982.18364373267,
+          "probes": 8,
+          "step_iou": 1.0,
+          "step_sha256": "1b1980ecb1bb304dc3ffb8579495d92ce1ea46379c23247f559e7b83a5f83dbd",
+          "initial": "wrong",
+          "after_changes": "correct"
+        },
+        {
+          "id": "b06",
+          "kind": "gen",
+          "family": "hub_mount",
+          "size_mm": [
+            152.0,
+            152.0,
+            21.0
+          ],
+          "volume_mm3": 215805.42415304374,
+          "probes": 12,
+          "step_iou": 1.0,
+          "step_sha256": "53ca45b9ac0c4f5f7bce60a9af7dd71ec1ed6693d038debdebd68af879f510a9",
+          "initial": "correct",
+          "after_changes": "correct"
+        },
+        {
+          "id": "b07",
+          "kind": "gen",
+          "family": "window_column",
+          "size_mm": [
+            54.0,
+            38.0,
+            87.0
+          ],
+          "volume_mm3": 72748.81421051073,
+          "probes": 9,
+          "step_iou": 1.0,
+          "step_sha256": "a36c8212988b24a6f09c31731857bd5985764c4d1308483da4be626c71edaa1b",
+          "initial": "correct",
+          "after_changes": "correct"
+        },
+        {
+          "id": "b08",
+          "kind": "gen",
+          "family": "drive_adapter",
+          "size_mm": [
+            59.0,
+            44.0,
+            44.0
+          ],
+          "volume_mm3": 60183.49046481967,
+          "probes": 11,
+          "step_iou": 1.0,
+          "step_sha256": "2f586852ce8020fb17a643c1aa688a37d26a6f798f62c10cd714f07b12dcbad6",
+          "initial": "wrong",
+          "after_changes": "correct"
+        },
+        {
+          "id": "b09",
+          "kind": "edit",
+          "family": "inclined_slot",
+          "size_mm": [
+            116.0,
+            88.0,
+            7.0
+          ],
+          "volume_mm3": 66957.32687037725,
+          "probes": 7,
+          "step_iou": 1.0,
+          "step_sha256": "47ddca7bdce6406a7501deaecfaa1196f6aa7217e816ff97a0954537139ac737",
+          "initial": "correct",
+          "after_changes": "correct"
+        },
+        {
+          "id": "b10",
+          "kind": "edit",
+          "family": "bolt_revision",
+          "size_mm": [
+            124.0,
+            124.0,
+            17.0
+          ],
+          "volume_mm3": 155704.20414583987,
+          "probes": 9,
+          "step_iou": 1.0,
+          "step_sha256": "089df191dc32bd42fffb12b057da26f97ed5a10912ac077202f66f828ea97952",
+          "initial": "wrong",
+          "after_changes": "correct",
+          "prompt": "Фланец пойдёт под другой крепёж. Замените весь старый периферийный ряд на пять сквозных отверстий Ø9,5 мм параллельно Z, равномерно по окружности Ø94 мм с центром на оси фланца. Направление на первое отверстие составляет 18° от +X в сторону +Y. Центральный ступенчатый проход, диск и его положение не менять.",
+          "patch": "patch\nset h2.at = pcd(d=94, n=5, a0=18)\nset h2.d = 9.5\n"
+        },
+        {
+          "id": "b11",
+          "kind": "edit",
+          "family": "wall_access",
+          "size_mm": [
+            64.0,
+            48.0,
+            91.0
+          ],
+          "volume_mm3": 115086.76775560236,
+          "probes": 7,
+          "step_iou": 1.0,
+          "step_sha256": "59c45e22f48746b393f63dfb1528cc171f4789db28de107b56a901e99390a885",
+          "initial": "correct",
+          "after_changes": "correct"
+        },
+        {
+          "id": "b12",
+          "kind": "edit",
+          "family": "seat_revision",
+          "size_mm": [
+            142.0,
+            72.0,
+            19.0
+          ],
+          "volume_mm3": 140178.95167889548,
+          "probes": 10,
+          "step_iou": 1.0,
+          "step_sha256": "6b31030ecebdabaf216cc38fafbe48febb50e0ce320c0e27d98b5ae44210e891",
+          "initial": "no_build",
+          "after_changes": "correct"
+        }
+      ]
+    },
+    "acceptance": {
+      "initial": {
+        "correct": 8,
+        "measured": 0,
+        "wrong": 3,
+        "no_build": 1
+      },
+      "after_changes": {
+        "correct": 12,
+        "measured": 12
+      },
+      "cases": [
+        {
+          "id": "c01",
+          "kind": "gen",
+          "family": "channel_rail",
+          "size_mm": [
+            164.0,
+            58.0,
+            22.0
+          ],
+          "volume_mm3": 172339.10410974745,
+          "probes": 11,
+          "step_iou": 1.0,
+          "step_sha256": "332fe71c5dbd5cb71b09bdc35115b738266c04db6361997e0695826a414972ea",
+          "initial": "correct",
+          "after_changes": "correct"
+        },
+        {
+          "id": "c02",
+          "kind": "gen",
+          "family": "cut_plate",
+          "size_mm": [
+            108.0,
+            79.0,
+            6.0
+          ],
+          "volume_mm3": 42417.185970355364,
+          "probes": 11,
+          "step_iou": 1.0,
+          "step_sha256": "7df3f5162c73fae7ce21bccc8e388dd8d7e7f4235f184d0a4a773320af4b6478",
+          "initial": "correct",
+          "after_changes": "correct"
+        },
+        {
+          "id": "c03",
+          "kind": "gen",
+          "family": "hex_coupler",
+          "size_mm": [
+            41.57,
+            36.0,
+            23.0
+          ],
+          "volume_mm3": 20916.74228906005,
+          "probes": 11,
+          "step_iou": 1.0,
+          "step_sha256": "d49adab6cef4cc83879f4be9d17141950f82a3bae2fbf5393f88575d43ace990",
+          "initial": "correct",
+          "after_changes": "correct"
+        },
+        {
+          "id": "c04",
+          "kind": "gen",
+          "family": "bench_stop",
+          "size_mm": [
+            94.0,
+            54.0,
+            46.0
+          ],
+          "volume_mm3": 60904.7214212714,
+          "probes": 13,
+          "step_iou": 1.0,
+          "step_sha256": "e7e722c9f16c1432afa5ababc9fa3b1ede9e63a0cf7645c65c65076600ff64d4",
+          "initial": "correct",
+          "after_changes": "correct"
+        },
+        {
+          "id": "c05",
+          "kind": "gen",
+          "family": "index_disk",
+          "size_mm": [
+            132.0,
+            132.0,
+            20.0
+          ],
+          "volume_mm3": 253407.14662386003,
+          "probes": 21,
+          "step_iou": 1.0,
+          "step_sha256": "1c3b60d37c9ce2e9cd90bea486383f0e2f890d9dfab48e542e49e19dbdddfcf9",
+          "initial": "correct",
+          "after_changes": "correct"
+        },
+        {
+          "id": "c06",
+          "kind": "gen",
+          "family": "split_holder",
+          "size_mm": [
+            82.0,
+            38.0,
+            42.0
+          ],
+          "volume_mm3": 97900.76002230222,
+          "probes": 13,
+          "step_iou": 1.0,
+          "step_sha256": "e061ae6d989bd30d453607bc60a9d7ef1f4d65b41912bf921211bf6d358f4baa",
+          "initial": "correct",
+          "after_changes": "correct"
+        },
+        {
+          "id": "c07",
+          "kind": "gen",
+          "family": "sensor_tray",
+          "size_mm": [
+            126.0,
+            84.0,
+            29.0
+          ],
+          "volume_mm3": 167789.35692353704,
+          "probes": 12,
+          "step_iou": 1.0,
+          "step_sha256": "956f7e1415e69b9f14adb8b04e7bad31994f7bdf9b1234051a767cc28482d9e5",
+          "initial": "correct",
+          "after_changes": "correct"
+        },
+        {
+          "id": "c08",
+          "kind": "gen",
+          "family": "wire_spool",
+          "size_mm": [
+            86.0,
+            61.0,
+            86.0
+          ],
+          "volume_mm3": 109094.94648855913,
+          "probes": 15,
+          "step_iou": 1.0,
+          "step_sha256": "ae2c7c6920f2ff36e503c039e445e9cf22e7bf7e4ea202293c8e258a330a482e",
+          "initial": "wrong",
+          "after_changes": "correct"
+        },
+        {
+          "id": "c09",
+          "kind": "edit",
+          "family": "recess_shift",
+          "size_mm": [
+            130.0,
+            74.0,
+            16.0
+          ],
+          "volume_mm3": 132717.01905934565,
+          "probes": 12,
+          "step_iou": 1.0,
+          "step_sha256": "dd681d54fd0d5c64b06bea66a6b4d088ac4a2973cb75932856c9ad4011619639",
+          "initial": "no_build",
+          "after_changes": "correct"
+        },
+        {
+          "id": "c10",
+          "kind": "edit",
+          "family": "fixture_grid",
+          "size_mm": [
+            154.0,
+            86.0,
+            15.0
+          ],
+          "volume_mm3": 193810.95173918415,
+          "probes": 28,
+          "step_iou": 1.0,
+          "step_sha256": "bfff0e0e88192708bf2251aafda3be2c2ae669d2f7cb45bc2775ebdc324b92bb",
+          "initial": "correct",
+          "after_changes": "correct"
+        },
+        {
+          "id": "c11",
+          "kind": "edit",
+          "family": "bearing_reverse",
+          "size_mm": [
+            68.0,
+            68.0,
+            43.0
+          ],
+          "volume_mm3": 123932.68859146377,
+          "probes": 8,
+          "step_iou": 1.0,
+          "step_sha256": "c91677b447115548be52bc2b9d037815210efe6ecc0d9760d9b3b66131cfe1be",
+          "initial": "wrong",
+          "after_changes": "correct",
+          "prompt": "Втулка развернётся в узле. Уберите цилиндрическую расточку со стороны Z=43 мм. Сделайте расточку Ø42 глубиной 11 мм со стороны Z=0, соосную имеющемуся сквозному каналу. Сохраните сквозной диаметр, наружную поверхность и положение детали.",
+          "patch": "patch\nset h1.on = e1.bottom\nset h1.cb = (42, 11)\n"
+        },
+        {
+          "id": "c12",
+          "kind": "edit",
+          "family": "fin_bank",
+          "size_mm": [
+            98.0,
+            52.0,
+            29.0
+          ],
+          "volume_mm3": 59141.99999999997,
+          "probes": 22,
+          "step_iou": 1.0,
+          "step_sha256": "1a0b9fcbf41845a7efbd26a7864fec1dea18b5013f78f430c2285843cd9e77be",
+          "initial": "wrong",
+          "after_changes": "correct",
+          "prompt": "Уплотните оребрение. Вместо шести рёбер поставьте девять с межосевым шагом 10 мм вдоль X, среднее расположите на X=0. Высота каждого ребра над верхом основания должна стать 23 мм. Основание не менять. Сохранить толщину рёбер, длину вдоль Y и симметрию относительно Y=0.",
+          "patch": "patch\nset p1.n = 9\nset p1.step = 10\nset s2.r1.c = (-40, 0)\nset e2.d = 23\n"
+        }
+      ]
+    }
+  },
+  "saved_newtz80_v4": {
+    "n": 80,
+    "before": {
+      "allowed": 60,
+      "correct": 54,
+      "wrong": 6
+    },
+    "after": {
+      "allowed": 74,
+      "correct": 74,
+      "wrong": 0
+    },
+    "gains": [
+      "u06",
+      "u10",
+      "u11",
+      "u14",
+      "u15",
+      "u21",
+      "u22",
+      "u24",
+      "u30",
+      "w08",
+      "w10",
+      "w13",
+      "w19",
+      "w26",
+      "w28",
+      "x02",
+      "x10",
+      "x12",
+      "x15",
+      "x20"
+    ],
+    "losses": [],
+    "new_wrong": [],
+    "remaining_wrong": [],
+    "unchanged_blocked": [
+      "u13",
+      "u23",
+      "w07",
+      "w22",
+      "x11"
+    ],
+    "bad_repairs": [],
+    "changed": [
+      "u06",
+      "u10",
+      "u11",
+      "u14",
+      "u15",
+      "u21",
+      "u22",
+      "u24",
+      "u30",
+      "w08",
+      "w10",
+      "w13",
+      "w19",
+      "w26",
+      "w28",
+      "x02",
+      "x10",
+      "x12",
+      "x15",
+      "x20"
+    ],
+    "blocked_correct": []
+  },
+  "diagnostic": {
+    "q1": [
+      {
+        "label": "Перенос пары отверстий с X=±54 на ±49",
+        "decision": "manual",
+        "strict": false,
+        "delta_mm3": 1142.63
+      },
+      {
+        "label": "Оба отверстия глухие вместо сквозных",
+        "decision": "manual",
+        "strict": false,
+        "delta_mm3": 230.9071
+      },
+      {
+        "label": "Диаметр 8 вместо 7",
+        "decision": "blocked",
+        "strict": false,
+        "delta_mm3": 212.0575
+      }
+    ],
+    "q2": [
+      {
+        "label": "Перенос центра кармана на 5 мм",
+        "decision": "manual",
+        "strict": false,
+        "delta_mm3": 2880.0
+      },
+      {
+        "label": "Глубина кармана 10 вместо 12",
+        "decision": "manual",
+        "strict": false,
+        "delta_mm3": 2064.0
+      },
+      {
+        "label": "Наружная длина 97 вместо 95",
+        "decision": "blocked",
+        "strict": false,
+        "delta_mm3": 2816.0
+      }
+    ],
+    "q3": [
+      {
+        "label": "Шаг креплений 70 вместо 80",
+        "decision": "blocked",
+        "strict": false,
+        "delta_mm3": 1665.5076
+      },
+      {
+        "label": "Отсутствуют четыре крепёжных отверстия",
+        "decision": "blocked",
+        "strict": false,
+        "delta_mm3": 904.7787
+      },
+      {
+        "label": "Диаметр бобышки 34 вместо 38",
+        "decision": "manual",
+        "strict": false,
+        "delta_mm3": 4523.8934
+      }
+    ],
+    "q4": [
+      {
+        "label": "Толщина буртика 9 вместо 7 при той же общей длине",
+        "decision": "manual",
+        "strict": false,
+        "delta_mm3": 3248.4068
+      },
+      {
+        "label": "Глубина расточки 3 вместо 5",
+        "decision": "blocked",
+        "strict": false,
+        "delta_mm3": 471.2389
+      },
+      {
+        "label": "Диаметр канала 24 вместо 22",
+        "decision": "blocked",
+        "strict": false,
+        "delta_mm3": 2962.5219
+      }
+    ]
+  }
+}
