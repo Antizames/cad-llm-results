@@ -1,0 +1,118 @@
+:root{--ink:#172032;--text:#455166;--line:#dce2e9;--link:#135ab1;--result:#105fc1;--base:#727e8d;--highlight:#edf4ff}
+*{box-sizing:border-box}
+body{font:16px/1.42 system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;font-variant-numeric:tabular-nums;width:min(1160px,92%);margin:0 auto;padding:23px 0 26px}
+header,.heading,.navigation,.figure-title,nav,#legend,footer{display:flex;align-items:center}
+header{display:block}
+.heading,.navigation,.figure-title{justify-content:space-between;gap:16px}
+.heading span{color:var(--text);font-size:16px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(21px,2vw,28px);line-height:1.28;font-weight:650;letter-spacing:-.02em}
+h2{font-size:clamp(18px,1.5vw,22px);font-weight:650;line-height:1.28;letter-spacing:-.012em}
+a,summary{color:var(--link);text-decoration:none;cursor:pointer}
+a:hover,summary:hover{text-decoration:underline}
+.navigation{margin-top:11px;border-bottom:1px solid #c8d1dc}
+nav{gap:clamp(18px,2.6vw,36px)}
+nav a{color:#3d4d61;font-size:16px;font-weight:500;line-height:1.4;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 0}
+nav a:hover,nav a[aria-current]{color:var(--link);text-decoration:none;border-color:var(--result)}
+button{background:none;border:none;font:inherit;color:var(--text);cursor:pointer}
+button svg{display:block}
+#full{padding:8px}
+#full:hover{background:#eff3f7;color:var(--result)}
+.figure-title{margin:23px 0 10px}
+#legend{gap:24px;color:#34445a;font-size:15px}
+#legend span{display:flex;align-items:center;gap:8px}
+#legend span:before{content:'';display:block;width:21px;height:3px;background:var(--series)}
+.result{--series:var(--result)}
+.baseline{--series:var(--base)}
+#plot svg{display:block;overflow:hidden;font-family:inherit}
+#plot path.grid{stroke:var(--line);stroke-width:1}
+#plot path:not(.grid){stroke:var(--series);stroke-linejoin:round;stroke-width:2.75px;fill:none}
+#plot path.missing{stroke-dasharray:6 6}
+#plot circle,#plot rect{fill:var(--series)}
+#plot circle{stroke:#fff;stroke-width:2px}
+#plot .axis{fill:#536073;font-size:14px}
+#plot .bar-name{font-size:16px;fill:var(--ink);font-weight:500}
+#plot .value{fill:var(--series,var(--ink));font-size:16px;font-weight:650;paint-order:stroke;stroke:white;stroke-width:5px}
+#plot .value.baseline{fill:#465568}
+#plot .hit{fill:transparent}
+#plot .active .hit{fill:#2465bb0b}
+#plot .active .value{font-weight:750}
+#plot .active circle{stroke-width:1px}
+#note,#extra,footer{font-size:15px}
+#note{color:var(--text);margin:8px 0 16px}
+table{border-collapse:collapse;width:100%;border-spacing:0;font-size:16px}
+th,td{text-align:left;vertical-align:middle;border-bottom:1px solid var(--line);padding:8px 12px}
+th{background:#f1f4f7;color:#354156;font-size:15px;font-weight:600;border-top:1px solid #c8d1dc}
+td:first-child,td.number{white-space:nowrap}
+td:last-child{font-weight:600}
+.number{text-align:right}
+tbody tr:hover,tbody tr.active{background:var(--highlight)}
+#extra{display:grid;justify-items:start;gap:12px;margin-top:14px}
+#extra:empty{display:none}
+#extra details{width:100%}
+#case-list{margin-top:12px}
+footer{gap:22px;color:#566377;margin-top:24px;flex-wrap:wrap}
+footer span{margin-right:auto}
+@media(min-width:1500px) and (min-height:900px){
+  body{width:min(1340px,90%);font-size:18px}
+  nav a,table,#plot .value{font-size:18px}
+  th,#legend,#note,#extra,footer,#plot .axis{font-size:16px}
+}
+@media(max-height:805px) and (min-width:880px){
+  body{padding:13px 0}
+  h1{font-size:22px}
+  .navigation{margin-top:6px}
+  nav a{padding:8px 0}
+  .figure-title{margin:16px 0 5px}
+  #note{margin:4px 0 11px;font-size:14px}
+  th,td{padding:5px 10px;font-size:15px}
+  #extra,footer{margin-top:11px;font-size:14px}
+}
+@media(max-width:970px){
+  body{width:94%;padding-top:16px}
+  th,td{padding:7px 5px;font-size:14px}
+  #legend,nav a{font-size:14px}
+  nav{gap:18px}
+}
+@media(max-width:790px){
+  .heading,.figure-title{align-items:flex-start;flex-direction:column;gap:8px}
+  .heading span{font-size:14px}
+  .navigation{align-items:flex-start;gap:3px}
+  nav{flex-wrap:wrap;gap:0 18px}
+  nav a{padding:6px 0}
+  #legend{gap:12px;flex-wrap:wrap;font-size:13px}
+  #legend span:before{width:15px}
+  #note,#extra,footer{font-size:14px}
+  .figure-title{margin:20px 0 10px}
+  #plot .axis{font-size:12px}
+  #plot .value,#plot .bar-name{font-size:13px}
+  footer span{width:100%}
+  footer{gap:10px 20px}
+  table,tbody{display:block}
+  thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;border-top:1px solid #c8d1dc;padding:10px 2px}
+  td{display:block;padding:0;border:0}
+  td:first-child{font-weight:650}
+  td.number{display:flex;justify-content:space-between;gap:9px;text-align:right;font-weight:600}
+  td.number:before{content:attr(data-col);color:var(--text);font-weight:400;white-space:normal;text-align:left}
+  td:not(.number):nth-child(3){color:var(--text)}
+  td:nth-child(2):not(.number){text-align:right}
+  td:nth-child(n+3):not(.number){grid-column:1/-1}
+}
+@media(max-width:595px){
+  td.number{grid-column:1/-1}
+  td:first-child{grid-column:1/2}
+  #plot .axis{font-size:10.5px}
+  #plot .value{font-size:13px}
+  #plot .bar-name{font-size:13px}
+}
+@media(max-width:370px){
+  #plot .axis{font-size:9px}
+  nav{gap:0 13px}
+  nav a{font-size:13px}
+}
+@media print{
+  #full,footer,#extra a{display:none}
+  body{width:100%}
+  tr{break-inside:avoid}
+}

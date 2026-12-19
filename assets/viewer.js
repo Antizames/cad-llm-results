@@ -5,11 +5,6 @@
   const initial = {
     b10:[-.27,.64,-.22], c12:[.61,.51,-.055], c11:[-.44,-.61,-.17]
   };
-  const faces = {
-    b10:[['5 × Ø9,5','Ø124'],['4 × Ø8','Ø124']],
-    c12:[['9 рёбер','23 мм'],['6 рёбер','18 мм']],
-    c11:[['Ø42','Ø68'],['Ø36','Ø68']]
-  };
   const norm = x=>max(0,min(x,1));
 
   function projection(az,el,tilt) {
@@ -142,11 +137,10 @@
   }
 
   class Viewer{
-    constructor(root, choose){
+    constructor(root){
       this.root=root;
       this.canvas=root.querySelector('canvas');
       this.ctx=this.canvas.getContext('2d');
-      this.choose=choose;
       this.wire=false;this.scheduled=false;
       this.drag=null;
       const c=this.canvas;
@@ -202,39 +196,21 @@
       const c=this.canvas, container=this.root,w=c.clientWidth,h=c.clientHeight;
       if(!w||!h||!this.id)return;
       const mesh=CAD_MODELS[this.id][this.phase];
-      const scaleFactor=this.drag?.85:min(2,Math.max(1.5,devicePixelRatio));
+      const scaleFactor=this.drag ? .85 : min(2,Math.max(1.5,devicePixelRatio));
       c.width=Math.round(w*scaleFactor);c.height=Math.round(h*scaleFactor);
       const mat=projection(...this.pose);
       const extent=this.id==='c12'?116:this.id==='c11'?82:124;
       const need=this.moved?1.04:this.id==='c12'?.71:this.id==='b10'?.79:1.05;
       const scale=min(c.width*.77,c.height*.91/need)/extent;
-      const map=raster(this.ctx,mesh,mat,scale,this.id!=='c12',this.wire,!!this.drag);
+      raster(this.ctx,mesh,mat,scale,this.id!=='c12',this.wire,!!this.drag);
       container.classList.toggle('wire',this.wire);
-      const ruler=container.querySelector('.measure');
       let xyz='<circle r="2" fill="#526478"/>';
       ['X','Y','Z'].forEach((letter,i)=>{
         const x=mat[i]*26,y=-mat[i+3]*26, color=['#df5729','#339573','#4177be'][i];
         xyz+='<path d="M0 0L'+x+' '+y+'" stroke="'+color+'" stroke-width="1.6"/><text text-anchor="middle" x="'+(x*1.36)+'" y="'+(y*1.36+3)+'" fill="'+color+'">'+letter+'</text>';
       });
       container.querySelector('.axes').innerHTML=xyz;
-      if(!ruler)return;
-      ruler.setAttribute('viewBox','0 0 '+w+' '+h);
-      if(this.moved||w<300) {ruler.innerHTML='';return;}
-      const before=this.phase==='before';
-      let pts;
-      if(this.id==='b10'){
-        const a=before?PI:PI*.9;
-        pts=[[cos(a)*(before?41:47),sin(a)*(before?41:47),17],[58,-21,17]];
-      }else if(this.id==='c12'){
-        pts=[[-(before?30:40),12,before?24:29],[before?30:40,-23,before?24:29]];
-      }else pts=[[-(before?18:21),0,before?43:0],[34,0,before?43:0]];
-      const captions=faces[this.id][+before];
-      ruler.innerHTML=pts.map((pt,i)=>{
-        const [px,py]=map(...pt),x=px/scaleFactor,y=py/scaleFactor;
-        const ux=w*(i?.98:.02),uy=h*(i?.81:.14),k=i?-1:1;
-        const tx=ux+(i?-1:1)*(captions[i].length*(w>470?9:7)+10);
-        return '<g><path d="M'+ux+' '+uy+'H'+tx+'L'+x+' '+y+'" stroke="#ee551b" fill="none"/><circle cx="'+x+'" cy="'+y+'" r="3.6" fill="#fd5a1d" stroke="white"/><text x="'+(ux+2*k)+'" y="'+(uy-7)+'" text-anchor="'+(i?'end':'start')+'">'+captions[i]+'</text></g>';
-      }).join('');
+
     }
   }
   window.CADViewer=Viewer;

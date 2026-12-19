@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SolidWorks · Примеры правок</title>
+  <link rel="stylesheet" href="assets/metrics.css">
+  <link rel="stylesheet" href="assets/site.css?v=2">
+  <script defer src="assets/models.js?v=2"></script>
+  <script defer src="assets/viewer.js?v=2"></script>
+  <script defer src="assets/site.js?v=2"></script>
+</head>
+<body>
+  <a href="index.html#sw">← Результаты испытаний</a>
+  <main>
+    <section class="section pale" id="examples" data-slide="Правка детали" data-nav="examples">
+      <div class="wrap">
+        <div class="section-top">
+          <h2>Правки деталей · 19.12.2026</h2>
+          <div class="tabs" id="choose-part" role="group" aria-label="Выбрать деталь">
+            <button type="button" data-part="b10">Фланец</button><button type="button" data-part="c12">Радиатор</button><button type="button" data-part="c11">Втулка</button>
+          </div>
+        </div>
+        <div class="workbench">
+          <div class="viewer detail" id="detail">
+            <div class="view-top">
+              <div class="tabs" id="phase" role="group" aria-label="Версия детали"><button type="button" data-phase="before">До правки</button><button type="button" data-phase="after">После</button></div>
+              <div class="view-controls">
+                <button type="button" data-wire aria-pressed="false" title="Каркас" aria-label="Каркас модели">Каркас</button>
+                <button type="button" data-home title="Исходный вид" aria-label="Исходный вид модели">Сбросить вид</button>
+              </div>
+            </div>
+            <div class="surface"><canvas tabindex="0" aria-label="Вращайте деталь мышью, пальцем или стрелками. Home для сброса вида."></canvas></div>
+            <div class="viewer-tools"><svg class="axes" viewBox="-42 -42 84 84" aria-hidden="true"></svg><span class="hint">Вращение мышью или стрелками</span><span class="mm">мм</span></div>
+          </div>
+          <div class="detail-copy">
+            <h3 id="part-title"></h3>
+            <blockquote id="task"></blockquote>
+            <div class="under-tabs" role="group" id="part-tabs" aria-label="Ход построения">
+              <button type="button" data-tab="params">Размеры</button>
+              <button type="button" data-tab="code">Код правки</button>
+              <button type="button" data-tab="check">Проверка</button>
+            </div>
+            <div id="part-info" aria-live="polite"></div>
+            <a class="text-link" id="step" download>Скачать STEP после правки</a>
+          </div>
+        </div>
+        <p class="fine">«До правки» показывает исходную деталь, «После» — проверенный результат на повторном испытании. STEP передаёт форму без истории построения.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

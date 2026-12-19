@@ -3,216 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>CAD/LLM — Локальный ИИ для SolidWorks</title>
-  <meta name="description" content="Как мы учим локальную модель строить и редактировать детали в SolidWorks. Интерактивные 3D-примеры, ход разработки, испытания и планы.">
-  <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="assets/site.css">
-  <script defer src="assets/models.js"></script>
-  <script defer src="assets/viewer.js"></script>
-  <script defer src="assets/site.js"></script>
+  <title>SolidWorks · Результаты испытаний за декабрь 2026</title>
+  <link rel="stylesheet" href="assets/metrics.css">
+  <script src="assets/metrics.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">К содержанию</a>
-  <header class="site-head">
-    <div class="wrap top">
-      <a class="brand" href="#overview" aria-label="CAD LLM, к обзору"><img src="assets/mark.svg" width="33" height="35" alt="">CAD<span>/</span>LLM</a>
-      <nav id="navigation" aria-label="Разделы проекта">
-        <a href="#overview">Обзор</a>
-        <a href="#progress">Прогресс</a>
-        <a href="#examples">Примеры</a>
-        <a href="#tests">Испытания</a>
-        <a href="#plans">Планы</a>
+  <header>
+    <div class="heading"><h1>SolidWorks · Результаты испытаний</h1><span>Декабрь 2026</span></div>
+    <div class="navigation">
+      <nav aria-label="Набор данных">
+        <a href="#ru">Русские ТЗ</a>
+        <a href="#external">CADTestBench</a>
+        <a href="#para">Пересказы</a>
+        <a href="#geometry">Проверка геометрии</a>
+        <a href="#sw">SolidWorks</a>
       </nav>
-      <div class="head-tools">
-        <a class="icon-link github" href="https://github.com/Antizames/cad-llm-results" aria-label="Материалы проекта на GitHub" title="Открыть GitHub" target="_blank" rel="noopener"><i data-icon="github"></i></a>
-        <button type="button" class="button dark" id="start"><i data-icon="present"></i>Режим показа</button>
-        <button type="button" class="icon-link menu" aria-expanded="false" aria-controls="navigation" aria-label="Меню" id="menu"><i data-icon="menu"></i></button>
-      </div>
+      <button id="full" type="button" title="На весь экран" aria-label="На весь экран" hidden>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+      </button>
     </div>
   </header>
-  <main id="main">
-    <section id="overview" data-slide="Обзор" data-nav="overview">
-      <div class="wrap hero">
-        <div class="hero-copy">
-          <div class="meta"><span class="live">Рабочий прототип</span><span class="updated">19 декабря 2026</span></div>
-          <h1>Локальный ИИ<br>для SolidWorks<span>.</span></h1>
-          <p class="lead">По текстовому заданию строим 3D-деталь с редактируемым деревом операций. Модель работает на компьютере инженера.</p>
-          <div class="actions">
-            <a class="button accent" href="#progress">Прогресс проекта<i data-icon="down"></i></a>
-            <a class="button secondary" href="#examples"><i data-icon="box"></i>Примеры деталей</a>
-          </div>
-          <div class="specs"><i data-icon="chip"></i> Qwen3.5-4B <span></span> RTX 5070 <span></span> 12 ГБ VRAM</div>
-        </div>
-        <div class="viewer primary" id="preview" aria-label="Интерактивная модель детали">
-          <div class="surface">
-            <canvas tabindex="0" aria-label="Вращайте модель перетаскиванием или клавишами со стрелками. Home возвращает исходный вид."></canvas>
-            <svg class="measure" aria-hidden="true"></svg>
-          </div>
-          <div class="viewer-tools">
-            <svg class="axes" viewBox="-42 -42 84 84" aria-hidden="true"></svg>
-            <div class="switcher">
-              <button type="button" data-prev aria-label="Предыдущая деталь"><i data-icon="left"></i></button>
-              <a href="#examples" title="Разобрать правку" data-part aria-live="polite">Фланец</a>
-              <button type="button" data-next aria-label="Следующая деталь"><i data-icon="right"></i></button>
-            </div>
-            <div class="view-controls">
-              <button type="button" data-wire aria-pressed="false" title="Каркас" aria-label="Каркас"><i data-icon="wire"></i></button>
-              <button type="button" data-home title="Исходный вид" aria-label="Исходный вид"><i data-icon="reset"></i></button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="wrap stats">
-        <a href="#tests" data-test="ctb"><span class="label"><i data-icon="bars"></i>Внешний тест</span><strong>72<small> / 194</small></strong><span>CADTestBench, один ответ</span></a>
-        <a href="#tests" data-test="replay"><span class="label"><i data-icon="check"></i>Проверка геометрии</span><strong>54 <i data-icon="arrow"></i> 74</strong><span>Верных из 80 на тех же данных</span></a>
-        <a href="#tests" data-test="sw"><span class="label"><i data-icon="box"></i>В SolidWorks</span><strong>24<small> / 24</small></strong><span>Повтор известных сценариев</span></a>
-        <a href="#solidworks"><span class="label"><i data-icon="layers"></i>Команды без GPU</span><strong>7<small> семейств</small></strong><span>С параметрической правкой</span></a>
-      </div>
-    </section>
-
-    <section class="section" id="progress" data-slide="Ход разработки" data-nav="progress">
-      <div class="wrap">
-        <div class="section-top">
-          <div><p class="kicker">01 / История разработки</p><h2>Прогресс проекта</h2></div>
-          <div class="step-controls"><span id="milestone-count"></span><button type="button" class="square" id="earlier" aria-label="Предыдущий этап"><i data-icon="left"></i></button><button type="button" class="square" id="later" aria-label="Следующий этап"><i data-icon="right"></i></button></div>
-        </div>
-        <div id="milestones" class="milestones" role="group" aria-label="Периоды работы"></div>
-        <article id="story" aria-live="polite"></article>
-      </div>
-    </section>
-
-    <section class="section pale" id="examples" data-slide="Правка детали" data-nav="examples">
-      <div class="wrap">
-        <div class="section-top">
-          <div><p class="kicker">02 / Интерактивные примеры</p><h2>От задания до детали</h2></div>
-          <div class="tabs" id="choose-part" role="group" aria-label="Выбрать деталь">
-            <button type="button" data-part="b10">Фланец</button><button type="button" data-part="c12">Радиатор</button><button type="button" data-part="c11">Втулка</button>
-          </div>
-        </div>
-        <div class="workbench">
-          <div class="viewer detail" id="detail">
-            <div class="view-top">
-              <div class="tabs" id="phase" role="group" aria-label="Версия детали"><button type="button" data-phase="before">До правки</button><button type="button" data-phase="after">После</button></div>
-              <div class="view-controls">
-                <button type="button" data-wire aria-pressed="false" title="Каркас" aria-label="Каркас модели"><i data-icon="wire"></i></button>
-                <button type="button" data-home title="Исходный вид" aria-label="Исходный вид модели"><i data-icon="reset"></i></button>
-              </div>
-            </div>
-            <div class="surface"><canvas tabindex="0" aria-label="Вращайте деталь мышью, пальцем или стрелками. Home для сброса вида."></canvas></div>
-            <div class="viewer-tools"><svg class="axes" viewBox="-42 -42 84 84" aria-hidden="true"></svg><span class="hint"><i data-icon="orbit"></i>Перетащите, чтобы повернуть</span><span class="mm">мм</span></div>
-          </div>
-          <div class="detail-copy">
-            <h3 id="part-title"></h3>
-            <blockquote id="task"></blockquote>
-            <div class="under-tabs" role="group" id="part-tabs" aria-label="Ход построения">
-              <button type="button" data-tab="params">Размеры</button>
-              <button type="button" data-tab="code">Код правки</button>
-              <button type="button" data-tab="check">Проверка</button>
-            </div>
-            <div id="part-info" aria-live="polite"></div>
-            <a class="text-link" id="step" download><i data-icon="download"></i>Скачать STEP после правки</a>
-          </div>
-        </div>
-        <p class="fine">«До правки» показывает исходную деталь, «После» — проверенный результат на повторном испытании. STEP передаёт форму без истории построения.</p>
-      </div>
-    </section>
-
-    <section class="section" id="solidworks" data-slide="Работа в SolidWorks" data-nav="examples">
-      <div class="wrap">
-        <div class="section-top"><div><p class="kicker">03 / Внутри системы</p><h2>Как это работает в SolidWorks</h2></div></div>
-        <div class="sw-content">
-          <div>
-            <ol class="process">
-              <li><h3>Инженер задаёт размеры</h3><p>Панель уточняет пропуски. Семь типовых семейств деталей доступны по командам на CPU.</p></li>
-              <li><h3>Модель описывает операции</h3><p>Для свободного текста локальная Qwen3.5-4B пишет программу детали на нашем языке DSL или правку этой программы.</p></li>
-              <li><h3>Ядро проверяет геометрию</h3><p>OpenCascade строит тело и измеряет распознанные признаки. Инженер сверяет результат и подтверждает его.</p></li>
-              <li><h3>Надстройка строит дерево</h3><p>SolidWorks выполняет эскизы и операции в отдельном документе. Исходник остаётся открытым.</p></li>
-            </ol>
-            <details><summary>Зачем запускать модель локально?</summary><p>Инженер может работать с внутренним заданием на своём ПК без обязательной отправки геометрии облачной модели. В опыте запросы шли на локальную службу. Проверка всех сетевых обращений и хранения временных файлов входит в план пилота.</p></details>
-            <details><summary>Какие детали доступны без видеокарты?</summary><p>Плита, корпус, втулка, фланец, ступенчатый вал, уголок и радиатор. Для этих семейств панель умеет пересчитывать связанные размеры.</p></details>
-          </div>
-          <figure class="gallery">
-            <button type="button" class="zoom" id="zoom" aria-label="Увеличить снимок"><img id="sw-pic" src="assets/img/cmp_v1y_inside.jpg" alt="Основание корпуса и плата в SolidWorks"><span><i data-icon="expand"></i></span></button>
-            <figcaption id="sw-caption"></figcaption>
-            <div id="shots" role="group" aria-label="Снимки SolidWorks"></div>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section pale" id="tests" data-slide="Результаты испытаний" data-nav="tests">
-      <div class="wrap">
-        <div class="section-top"><div><p class="kicker">04 / Измерения</p><h2>Что показали испытания</h2></div>
-          <a class="text-link" href="archive.html">Архив экспериментов<i data-icon="out"></i></a>
-        </div>
-        <div class="under-tabs" role="group" aria-label="Выбрать испытание" id="test-tabs">
-          <button type="button" data-test="ctb">Внешний тест</button>
-          <button type="button" data-test="ru">Русские задания</button>
-          <button type="button" data-test="replay">Проверка геометрии</button>
-          <button type="button" data-test="sw">SolidWorks</button>
-        </div>
-        <div id="test-result" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section class="section" id="limits" data-slide="Ограничения" data-nav="tests">
-      <div class="wrap">
-        <div class="section-top"><div><p class="kicker">05 / Ограничения</p><h2>Что пропускает проверка</h2></div></div>
-        <div class="risk">
-          <div class="board">
-            <div class="board-top"><b>Монтажная планка</b><span>146 × 48 × 9 мм</span></div>
-            <svg viewBox="0 0 440 196" role="img" aria-label="Чертёж планки с двумя отверстиями диаметром 7 миллиметров">
-              <defs><marker id="tip" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M0 4L8 0V8Z" fill="#ed541c"/></marker></defs>
-              <path d="M37.5 54H402.5V174H37.5Z" fill="#e2e8ee" stroke="#293d53" stroke-width="1.6"/>
-              <path d="M25 114H415M220 44V186" stroke="#899bab" stroke-dasharray="12 4 2 4"/>
-              <g stroke="#f3561b" stroke-width="1.2"><path id="extension"/><path id="distance" marker-start="url(#tip)" marker-end="url(#tip)"/></g>
-              <g fill="white" stroke="#34495d" stroke-width="1.6"><circle id="hole-l" cy="114" r="8.75"/><circle id="hole-r" cy="114" r="8.75"/></g>
-              <text id="pitch" x="220" y="23" text-anchor="middle" font-size="14" font-weight="700"></text>
-            </svg>
-            <div class="tabs" id="error-mode" role="group" aria-label="Вариант планки"><button type="button" data-pitch="108">По заданию</button><button type="button" data-pitch="98">Со смещением</button></div>
-          </div>
-          <div class="risk-copy">
-            <h3>Тот же объём, другой крепёж</h3>
-            <p>Сдвинем два отверстия на 5 мм к центру. Между осями останется 98 мм вместо 108. Объём, площадь и центр масс совпадут. Крепёж уже не подойдёт.</p>
-            <p>Метод надстройки счёл характеристики двух планов одинаковыми. Осталось проверить ручной перенос в сохранённом документе SolidWorks.</p>
-            <div class="warning"><strong>6 из 12</strong><span>намеренных ошибок система заблокировала. Остальные дошли до ручной проверки.</span></div>
-          </div>
-        </div>
-        <details class="diagnosis"><summary>Все 12 изменений и решение проверки</summary><div id="cases"></div><p>Четыре верных исходника для контроля и по три искажения на каждом. Все 12 ошибок подтверждены сравнением с эталоном в OCCT. Проверка на сохранённых программах без запуска модели и SolidWorks. Эта выборка не показывает частоту ошибок на новых заданиях.</p></details>
-      </div>
-    </section>
-
-    <section class="section pale" id="plans" data-slide="Следующий этап" data-nav="plans">
-      <div class="wrap">
-        <div class="section-top"><div><p class="kicker">06 / План работы</p><h2>Следующий этап проекта</h2></div><span class="status">Готовим пилот</span></div>
-        <p class="goal">Инженер меняет деталь вручную, сохраняет её и возвращается к работе с ИИ. Следующая команда должна сохранить его правки или показать конфликт.</p>
-        <div class="plans">
-          <article><i data-icon="focus"></i><h3>Защитить правки</h3><p>Проверять оси, глубины, сквозные проходы и связь размеров. Пройти сохранение, открытие SLDPRT и отмену на копиях документов.</p></article>
-          <article><i data-icon="layers"></i><h3>Собрать новые задания</h3><p>Начать с 10 открытых задач инженеров. Затем провести две закрытые серии по 30 с фиксацией версии перед каждой.</p></article>
-          <article><i data-icon="clock"></i><h3>Измерить пользу</h3><p>Сравнить время до проверенной детали с обычной работой в SolidWorks. Учесть ручные исправления и отказы, проверить второй ПК без интернета.</p></article>
-        </div>
-        <p class="fine">В перспективе — работа с чужими деталями и перенос в другую САПР. Экономию времени и полную сетевую изоляцию ещё предстоит подтвердить.</p>
-      </div>
-    </section>
-  </main>
-  <footer><div class="wrap"><a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="26" height="28">CAD<span>/</span>LLM</a>
-    <a href="archive.html">Архив моделей</a><a href="archive.html#links">Источники</a><a href="data/report.json">Данные отчёта</a>
-    <a href="https://github.com/Antizames/cad-llm-results">GitHub<i data-icon="out"></i></a>
-    <a href="#overview">Наверх<i data-icon="up"></i></a></div>
-  </footer>
-  <div id="deck" hidden>
-    <div class="deck-line"></div>
-    <div class="wrap deck-bar">
-      <button type="button" id="exit" aria-label="Завершить показ"><i data-icon="close"></i> <span>Завершить</span></button>
-      <div class="deck-steps"><button id="back" type="button" aria-label="Предыдущий слайд"><i data-icon="left"></i></button>
-      <select id="slide-list" aria-label="Перейти к слайду"></select>
-      <button id="forward" type="button" aria-label="Следующий слайд"><i data-icon="right"></i></button></div>
-      <div class="deck-options"><button type="button" id="help" title="Управление" aria-label="Помощь"><i data-icon="help"></i></button><button type="button" title="На весь экран" id="fullscreen" aria-label="Полный экран"><i data-icon="expand"></i></button></div>
+  <main>
+    <div class="figure-title">
+      <h2 id="title"></h2>
+      <div id="legend"></div>
     </div>
-  </div>
-  <dialog id="dialog"><button type="button" id="dismiss" aria-label="Закрыть"><i data-icon="close"></i></button><div id="dialog-content"></div></dialog>
-  <noscript>Для вращения деталей и просмотра результатов нужен JavaScript. <a href="https://github.com/Antizames/cad-llm-results">Открыть материалы проекта</a></noscript>
+    <div id="plot" role="img" aria-labelledby="title" aria-describedby="note"></div>
+    <p id="note"></p>
+    <div id="results"></div>
+    <div id="extra"></div>
+  </main>
+  <footer>
+    <span>Qwen3.5-4B · RTX 5070, 12 ГБ</span>
+    <a id="download" href="data/versions.csv" download>Скачать CSV</a>
+    <a href="archive.html">Архив испытаний</a>
+  </footer>
+  <noscript>Для графиков нужен JavaScript. <a href="data/versions.csv">Данные в CSV</a></noscript>
 </body>
 </html>
