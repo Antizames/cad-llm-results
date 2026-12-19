@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>SolidWorks · Результаты испытаний за декабрь 2026</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='%23105fc1' stroke-width='4' d='M5 21V13M12 21V8M19 21V3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/metrics.css?v=3">
-  <script src="assets/metrics.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/metrics.css?v=4">
+  <script src="assets/metrics.js?v=4" defer></script>
 </head>
 <body>
   <header>
@@ -18,6 +18,7 @@
         <a href="#para">Пересказы</a>
         <a href="#geometry">Проверка геометрии</a>
         <a href="#sw">SolidWorks</a>
+        <a href="#dsl">Язык DSL</a>
         <a href="#summary">Итоги</a>
       </nav>
       <button id="full" type="button" title="На весь экран" aria-label="На весь экран" hidden>
@@ -36,9 +37,84 @@
       <div id="results"></div>
       <div id="extra"></div>
     </section>
+    <article id="dsl-report" hidden>
+      <h2>DSL v1 · Язык построения деталей</h2>
+      <p>DSL — предметно-ориентированный язык. Мы разработали его для записи эскизов, операций и связей между ними.</p>
+      <p>Модель составляет программу по заданию. Компилятор вычисляет координаты и готовит план для SolidWorks.</p>
+      <div class="dsl-top">
+        <h3>Фланец B10</h3>
+        <div role="group" aria-label="Версия фланца">
+          <button type="button" data-version="before" aria-pressed="true">До правки</button>
+          <button type="button" data-version="after" aria-pressed="false">После правки</button>
+        </div>
+      </div>
+      <div class="dsl-demo">
+        <div>
+          <p>Диск Ø124 мм, толщина 17 мм. В центре сквозное отверстие Ø54 мм. Сверху цилиндрическая расточка Ø64 мм глубиной 5 мм.</p>
+          <pre><code>s1 = sketch(XY)
+  c1 = circle(c=(0, 0), d=124)
+end
+e1 = extrude(s1, d=17)
+h1 = hole(on=e1.top, at=[(0, 0)], d=54, depth=thru, cb=(64, 5))
+<mark id="dsl-line">h2 = hole(on=e1.top, at=pcd(d=82, n=4), d=8, depth=thru)</mark></code></pre>
+          <h3>Задание на правку</h3>
+          <p>Расположите пять сквозных отверстий Ø9,5 мм на окружности Ø94 мм. Отложите угол 18° от оси +X против часовой стрелки до первого отверстия.</p>
+          <pre><code>patch
+set h2.at = pcd(d=94, n=5, a0=18)
+set h2.d = 9.5</code></pre>
+        </div>
+        <figure>
+          <svg viewBox="-79 -73 158 146" role="img" aria-label="Фланец сверху. Штриховая окружность проходит через центры отверстий.">
+            <circle r="62" stroke="#293648" fill="#f5f7fa"/>
+            <circle r="32" stroke="#293648" fill="#e4e9f0"/>
+            <circle r="27" stroke="#293648" fill="white"/>
+            <path d="M-68 0H68 M0 -68V68" stroke="#8392a7" stroke-width=".5" stroke-dasharray="6 2 1 2"/>
+            <g font-size="7" fill="#455166"><text x="69" y="2">X</text><text x="3" y="-65">Y</text></g>
+            <g id="dsl-pattern" stroke="#105fc1"></g>
+          </svg>
+          <figcaption aria-live="polite"><b id="dsl-size"></b><br><span id="dsl-angle"></span></figcaption>
+          <a id="dsl-view" href="parts.html#show/examples/b10/before/code">Открыть эту версию в 3D</a>
+        </figure>
+      </div>
+      <p><code>set h2.at</code> меняет расположение и число отверстий. <code>set h2.d</code> меняет их диаметр. Команды <code>s1</code>, <code>e1</code> и <code>h1</code> остаются прежними.</p>
+      <details open>
+        <summary>Как читать программу</summary>
+        <ul>
+          <li><code>s1</code> — эскиз на плоскости XY. Окружность <code>c1</code> задаёт контур диска. Её центр находится в начале координат.</li>
+          <li><code>e1</code> вытягивает контур на 17 мм. Имя <code>e1.top</code> указывает на верхнюю грань этой операции.</li>
+          <li><code>h1</code> задаёт центральное отверстие. <code>depth=thru</code> означает сквозной проход. <code>cb=(64, 5)</code> задаёт диаметр и глубину расточки.</li>
+          <li><code>h2</code> задаёт группу отверстий. Внутри <code>pcd</code> параметр <code>d</code> задаёт диаметр окружности центров. Внутри <code>hole</code> он задаёт диаметр отверстия.</li>
+        </ul>
+        <p>Длины заданы в миллиметрах. Углы заданы в градусах. В программе десятичный разделитель — точка.</p>
+      </details>
+      <details>
+        <summary>Как компилятор вычисляет центры отверстий</summary>
+        <p>Для каждого отверстия компилятор берёт угол <code>α = a0 + k × 360° / n</code>. Номер <code>k</code> начинается с нуля. Если угол <code>a0</code> пропущен, он равен нулю.</p>
+        <p>В этом эскизе <code>X = (d / 2) × cos α</code> и <code>Y = (d / 2) × sin α</code>. После правки радиус равен 47 мм. Угловой шаг равен 72°.</p>
+        <p>Первый центр после правки находится в точке (44,70 мм, 14,52 мм). Модель записала три параметра группы. Компилятор вычислил пять пар координат.</p>
+        <p>Для прямоугольной сетки есть команда <code>grid</code>. Команда <code>inset</code> задаёт отступы от краёв. Обе сохраняют в программе размеры из задания.</p>
+      </details>
+      <details>
+        <summary>Как программа превращается в деталь SolidWorks</summary>
+        <ol>
+          <li>Анализатор читает команды и строит дерево программы. Он проверяет имена, параметры и ссылки на предыдущие операции.</li>
+          <li>Команда <code>patch</code> начинает правку. Внутри неё <code>set</code> меняет параметр, <code>add</code> добавляет элемент, <code>del</code> удаляет элемент, <code>rep</code> заменяет операцию. Система проверяет всю программу повторно.</li>
+          <li>CadQuery и OpenCascade строят контрольное тело. Если вырез проходит мимо детали, система сообщает об ошибке.</li>
+          <li>Компилятор формирует план. Для B10 в нём четыре эскиза, одно вытягивание и три выреза. Для расточки и центрального отверстия нужны отдельные вырезы.</li>
+          <li>Надстройка выполняет план в SolidWorks. После каждой из четырёх операций с телом она сверяет число тел, объём, площадь поверхности и центр масс.</li>
+        </ol>
+        <p>В испытании SolidWorks построил исходный фланец за 1,90 с. Построение изменённого фланца заняло 1,94 с. Оба замера относятся к готовым планам. Время ответа модели в них не входит.</p>
+      </details>
+      <details>
+        <summary>Какие ошибки остаются после проверки</summary>
+        <p>Модель может указать неверный размер в допустимой команде. Тогда SolidWorks точно выполнит ошибочный план.</p>
+        <p>Например, сместим два отверстия симметрично к центру пластины. Межосевое расстояние уменьшится. Объём, площадь и центр масс останутся прежними. Инженеру нужно проверить расстояние по заданию.</p>
+        <p>Имена операций действуют внутри программы. После ручной правки в SolidWorks инженер должен сверить документ с программой перед следующей правкой.</p>
+      </details>
+    </article>
     <article id="summary-report" hidden>
       <h2>Итоги на 19 декабря 2026 года</h2>
-      <p>Локальная модель <b>Qwen3.5-4B v1z-soup50</b> составляет программу по тексту задания. Надстройка создаёт дерево операций в SolidWorks.</p>
+      <p>Локальная модель <b>Qwen3.5-4B v1z-soup50</b> составляет <a href="#dsl">программу на языке DSL</a> по тексту задания. Надстройка создаёт дерево операций в SolidWorks.</p>
       <p>Система подходит для чернового построения отдельных деталей. Примеры — фланцы, втулки, корпуса и радиаторы. Итог проверяет инженер.</p>
 
       <table class="summary-grid">

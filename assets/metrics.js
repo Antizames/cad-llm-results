@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = q => document.querySelector(q);
-  const labels = ['ru','external','para','geometry','sw','summary'];
+  const labels = ['ru','external','para','geometry','sw','dsl','summary'];
   // Each date is the date of the corresponding report in December 2026.
   // Russian tasks. Columns are day, model, change, single answer, selected answer, candidate count.
   const ru = [
@@ -175,6 +175,30 @@
     }
     el.innerHTML='<svg aria-hidden="true" viewBox="0 0 '+w+' '+h+'" width="100%" height="'+h+'">'+svg+'</svg>';
   }
+  const beforeLine=$('#dsl-line').textContent;
+  function flange(version){
+    const after=version==='after';
+    const [d,n,a,h]=after?[94,5,18,9.5]:[82,4,0,8];
+    for(const b of document.querySelectorAll('[data-version]')){
+      b.setAttribute('aria-pressed',String(b.dataset.version===version));
+    }
+    $('#dsl-line').textContent=after?'h2 = hole(on=e1.top, at=pcd(d=94, n=5, a0=18), d=9.5, depth=thru)':beforeLine;
+    $('#dsl-size').textContent=n+' × Ø'+String(h).replace('.',',')+' мм на Ø'+d+' мм';
+    $('#dsl-angle').textContent='Первый угол '+a+'° · Шаг '+360/n+'°';
+    $('#dsl-view').href='parts.html#show/examples/b10/'+version+'/code';
+    let pattern='<circle r="'+d/2+'" stroke-width=".7" fill="none" stroke-dasharray="3 2"/>';
+    for(let i=0;i<n;i++){
+      const rad=(a+i*360/n)*Math.PI/180;
+      const x=d/2*Math.cos(rad),y=-d/2*Math.sin(rad);
+      if(!i)pattern+='<path d="M0 0L'+x+' '+y+'" stroke-width=".8"/>';
+      pattern+='<circle cx="'+x+'" cy="'+y+'" r="'+h/2+'" fill="white" stroke-width="1.35"/>';
+    }
+    $('#dsl-pattern').innerHTML=pattern;
+  }
+  for(const b of document.querySelectorAll('[data-version]')){
+    b.addEventListener('click',()=>flange(b.dataset.version));
+  }
+  flange('before');
   function render(){
     const key=location.hash.slice(1);
     const redirect={ctb:'archive.html#ctb',versions:'archive.html#versions',text:'archive.html#text',elements:'archive.html#elements',base:'archive.html#base',input:'archive.html#input',links:'archive.html#links',astra:'archive.html#astra',examples:'parts.html'};
@@ -188,8 +212,12 @@
       else link.removeAttribute('aria-current');
     }
     const summary=current==='summary';
-    $('#charts').hidden=summary;
+    const dsl=current==='dsl';
+    $('#charts').hidden=summary||dsl;
+    $('#dsl-report').hidden=!dsl;
+    $('#download').hidden=dsl;
     $('#summary-report').hidden=!summary;
+    if(dsl){window.scrollTo(0,0);return}
     if(summary){
       for(const grid of document.querySelectorAll('.summary-grid.times')){
         for(const tr of grid.tBodies[0].rows){
