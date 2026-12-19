@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="История локальных CAD-моделей на базе Qwen3.5-4B. Результаты CADTestBench, проверки по русским ТЗ и опыт с корпусом платы в SolidWorks.">
+  <meta name="description" content="Испытания версий Qwen3.5-4B. Результаты CADTestBench, задания на русском языке и проверка корпуса платы в SolidWorks.">
   <title>Архив экспериментов · CAD/LLM</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="assets/fonts.css">
@@ -14,29 +14,29 @@
   <div class="wrap">
     <div class="eyebrow"><a href="index.html">← К графикам</a><span>Данные на <time datetime="2026-12-16">16 декабря 2026</time></span></div>
     <h1>Архив экспериментов</h1>
-    <p class="lead">Как мы выбрали Qwen3.5-4B, научили её описывать детали и проверили результат в геометрическом ядре. У каждого опыта свой набор задач и способ зачёта.</p>
+    <p class="lead">По техническому заданию (ТЗ) модель Qwen3.5-4B пишет программу построения детали. Система строит деталь и проверяет её геометрию. Ниже указано число верных решений.</p>
     <div class="kpis">
-      <a class="kpi" href="#ctb"><span class="kpi-l">Внешний CADTestBench</span><strong>72 <small>из 194</small></strong><span>v2-think-dpo, один ответ</span></a>
-      <a class="kpi" href="#versions"><span class="kpi-l">Русские ТЗ · один ответ</span><strong>41 <small>из 80</small></strong><span>v1z-soup50 без отбора</span></a>
-      <a class="kpi" href="#versions"><span class="kpi-l">Те же ТЗ · восемь вариантов</span><strong>51 <small>из 80</small></strong><span>Те же веса с отбором и проверкой</span></a>
+      <a class="kpi" href="#ctb"><span class="kpi-l">CADTestBench</span><strong>72 <small>из 194</small></strong><span>v2-think-dpo, один ответ</span></a>
+      <a class="kpi" href="#versions"><span class="kpi-l">ТЗ на русском языке</span><strong>41 <small>из 80</small></strong><span>v1z-soup50, один ответ</span></a>
+      <a class="kpi" href="#versions"><span class="kpi-l">Те же ТЗ · восемь вариантов</span><strong>51 <small>из 80</small></strong><span>v1z-soup50, отбор и проверка</span></a>
       <a class="kpi" href="#text"><span class="kpi-l">Пересказы заданий</span><strong>346 <small>из 373</small></strong><span>v2-think-dpo, один ответ</span></a>
     </div>
-    <p class="foot">Комментарии уточнены 19 декабря 2026 года. <a href="./">Текущие результаты и план разработки</a> собраны в обзоре проекта.</p>
-    <noscript><p>Для интерактивных графиков включите JavaScript. <a href="#links">Числа доступны в CSV.</a></p></noscript>
+    <p class="foot"><a href="./">Результаты на 19 декабря 2026 года</a></p>
+    <noscript><p>Для интерактивных графиков включите JavaScript. <a href="#links">Скачать таблицы в формате CSV.</a></p></noscript>
   </div>
 </header>
 
 <nav class="band navband" aria-label="Разделы">
   <div class="wrap nav">
-    <a class="home" href="./">← К обзору</a><a href="#ctb">Внешний тест</a><a href="#versions">Наши версии</a><a href="#text">Свободный текст</a><a href="#input">Строгий вход</a><a href="#elements">Сложность</a><a href="#base">Основа</a><a href="#astra">Корпус платы</a><a href="#links">Источники</a>
+    <a class="home" href="./">← К графикам</a><a href="#ctb">Внешний тест</a><a href="#versions">Наши версии</a><a href="#text">Свободный текст</a><a href="#input">Строгое описание</a><a href="#elements">Сложность</a><a href="#base">Выбор модели</a><a href="#astra">Корпус платы</a><a href="#links">Источники</a>
   </div>
 </nav>
 
 <main>
 <section class="band" id="ctb">
   <div class="wrap">
-    <h2>Какие модели прошли проверки CADTestBench</h2>
-    <p class="note">Один ответ на каждую задачу на английском языке. Из 200 заданий убрали шесть отмеченных пересечений с ранними обучающими данными. Деталь засчитывается, когда проходят все тесты задания. Для построения достаточно получить тело в геометрическом ядре.</p>
+    <h2>Внешний тест CADTestBench</h2>
+    <p class="note">Из 200 заданий исключили шесть совпадений с данными обучения. Все задания даны на английском языке. На каждое задание модель дала один ответ. «Построилось» означает, что система создала твёрдое тело. «Решено» означает, что деталь прошла все проверки задания.</p>
     <div class="controls">
       <div class="seg" role="group" aria-label="Что показывать">
         <button type="button" data-metric="solved" aria-pressed="true">Решено</button>
@@ -45,28 +45,28 @@
       </div>
       <div class="chips" id="ctb-groups">
         <button type="button" class="chip" data-group="наша" aria-pressed="true"><i style="background:var(--red)"></i>Наши версии</button>
-        <button type="button" class="chip" data-group="открытая CAD-модель" aria-pressed="true"><i style="background:var(--slate)"></i>Открытые CAD-модели</button>
-        <button type="button" class="chip" data-group="без обучения" aria-pressed="true"><i style="background:var(--grey)"></i>Qwen3.5-4B без обучения</button>
+        <button type="button" class="chip" data-group="открытая CAD-модель" aria-pressed="true"><i style="background:var(--slate)"></i>Открытые модели для САПР</button>
+        <button type="button" class="chip" data-group="без обучения" aria-pressed="true"><i style="background:var(--grey)"></i>Qwen3.5-4B без дообучения</button>
       </div>
       <label class="check"><input type="checkbox" id="ctb-all"> Все наши версии</label>
     </div>
     <div class="chart" id="ctb-chart"></div>
     <details>
-      <summary>Открыть таблицу всех измеренных моделей</summary>
+      <summary>Результаты всех моделей</summary>
       <div class="tw" tabindex="0" role="region" aria-label="Сортируемые результаты внешнего теста"><table class="t" id="ctb-table" aria-label="CADTestBench"></table></div>
     </details>
     <aside class="context">
-      <h3>Что означают цифры GPT и Claude в исходной таблице</h3>
-      <p>В архиве указаны 46,5% для GPT-5.2 и 51% для Claude 4.6 Sonnet по <a href="https://arxiv.org/abs/2605.07807">статье авторов теста</a>. Авторы использовали 200 заданий и 10 примеров в подсказке. Из-за разных условий мы вынесли эти оценки за пределы общего графика.</p>
+      <h3>GPT и Claude по данным авторов CADTestBench</h3>
+      <p>Модель GPT-5.2 решила 46,5% заданий. Модель Claude 4.6 Sonnet решила 51%. Авторы использовали 200 заданий и 10 примеров в каждом запросе. Условия отличаются от наших. Источник — <a href="https://arxiv.org/html/2605.07807v2">таблица 4</a> в <a href="https://arxiv.org/abs/2605.07807">статье о CADTestBench</a>.</p>
     </aside>
-    <p class="foot">У моделей разный формат вывода. Результат CADFS-2B зависит и от конвертера FeatureScript. Базовой Qwen3.5-4B дали три примера для нашего языка и два для CadQuery. Фильтр совпадений по идентификаторам не исключает повторы геометрии.</p>
+    <p class="foot">Модели используют разные языки программирования. Для CADFS-2B мы преобразовали код FeatureScript. Базовой Qwen3.5-4B дали три примера на языке проекта (DSL) и два на CadQuery. У деталей с разными номерами может совпадать форма.</p>
   </div>
 </section>
 
 <section class="band alt" id="versions">
   <div class="wrap">
-    <h2>Как менялся результат от версии к версии</h2>
-    <p class="note">80 русских ТЗ описывают создание деталей. Мы многократно проверяли на них разные решения и меняли правила. Для зачёта сравнивали форму с эталоном после совмещения центров габаритов. Проверяли перекрытие объёмов, размеры, объём, число тел и геометрию граней.</p>
+    <h2>Результаты по версиям</h2>
+    <p class="note">Мы использовали 80 ТЗ на создание деталей для проверки и доработки системы. Для сравнения совмещали центры габаритов детали и эталона. Затем проверяли размеры, объём, перекрытие тел, число тел и форму граней.</p>
     <div class="controls">
       <div class="seg" role="group" aria-label="Набор" id="ver-sets"></div>
       <div class="seg" role="group" aria-label="Масштаб">
@@ -76,27 +76,27 @@
     </div>
     <div class="legend">
       <span><i></i>Один ответ модели</span>
-      <span><i class="service"></i>Служба с отбором вариантов</span>
+      <span><i class="service"></i>Система выбирает один из вариантов</span>
       <span><i class="estimate"></i>Расчёт по журналам</span>
     </div>
     <div class="tw chart-scroll" tabindex="0" role="region" aria-label="Результаты версий, можно прокручивать по горизонтали"><div class="chart" id="ver-chart"></div></div>
     <p class="note" id="ver-note" aria-live="polite"></p>
-    <p class="foot">Серая полоса показывает разброс двух запусков обучения v1n с разными начальными значениями. Это лишь два наблюдения.</p>
+    <p class="foot">Мы дважды обучили v1n с разными начальными значениями. Серая полоса показывает разницу между двумя результатами.</p>
     <aside class="context">
-      <h3>Откуда взялось число 53 из 80</h3>
-      <p>В режиме fast8 построилась 71 деталь, 51 прошла строгую проверку. Позже для девяти отказов взяли ответы из другого прогона с моделью 35B. Ещё восемь деталей построились, из них две совпали с эталоном. Получилось 53 совпадения, 26 расхождений и один отказ.</p>
-      <p>Это ретроспективный расчёт. Отдельного прогона такого режима по всем 80 заданиям в архиве нет.</p>
+      <h3>Расчёт по журналам · 53 из 80</h3>
+      <p>В режиме fast8 система проверяла восемь вариантов. Она построила 71 деталь. С эталоном совпала 51 деталь. Для девяти заданий без детали мы взяли ответы модели 35B из другого испытания. По этим ответам система построила ещё восемь деталей. Две из них совпали с эталоном.</p>
+      <p>Итого 53 совпадения, 26 расхождений и один отказ. Такой режим отдельно на всех 80 заданиях не проверяли.</p>
     </aside>
     <h3>Все версии и режимы</h3>
-    <p class="note">В каждой ячейке указаны число решённых задач и их доля. Прочерк означает, что измерения нет. Прокрутите таблицу вправо для просмотра всех наборов.</p>
+    <p class="note">Таблица показывает число и долю верных решений. Прочерк означает, что данных нет. Прокрутите таблицу вправо, чтобы увидеть все наборы.</p>
     <div class="tw table-scroll" tabindex="0" role="region" aria-label="Таблица всех версий"><table class="t heat" id="ver-table" aria-label="Версии и режимы"></table></div>
   </div>
 </section>
 
 <section class="band" id="text">
   <div class="wrap">
-    <h2>Как модель понимает пересказы заданий</h2>
-    <p class="note">На 373 отложенных деталях модель v1n прошла 190 проверок, а v1u с пересказами в обучении — 287. На 80 русских ТЗ обе версии решили по 29 задач. Эффект зависит от набора. Нажмите на название модели, чтобы скрыть или вернуть её результаты.</p>
+    <h2>Пересказы заданий</h2>
+    <p class="note">Для проверки отобрали 373 детали. Версия v1n решила 190 заданий. Для обучения v1u использовали и пересказы заданий. Эта версия решила 287 заданий. В отдельном наборе из 80 русских ТЗ обе версии решили по 29 заданий. Выберите версию, чтобы скрыть или показать её результаты.</p>
     <div class="controls"><div class="chips" id="text-legend"></div></div>
     <div class="chart" id="text-chart"></div>
   </div>
@@ -104,8 +104,8 @@
 
 <section class="band alt" id="input">
   <div class="wrap">
-    <h2>Строгое описание и попытки</h2>
-    <p class="note">На 68 заданиях v1s получила 21 совпадение по свободному тексту и 47 по подробному описанию с координатами за одну попытку. При повторе авторы переформулировали условие после сверки с эталоном. В обычной работе такого эталона у системы нет.</p>
+    <h2>Строгое описание и число попыток</h2>
+    <p class="note">Строгое описание содержит размеры и координаты. Версию v1s проверили на 68 заданиях. С первой попытки модель решила 21 задание по свободному тексту и 47 по строгому описанию. Перед повторной попыткой авторы сверяли деталь с эталоном и уточняли задание. В обычной работе у системы нет эталона.</p>
     <div class="controls"><div class="chips" id="input-legend"></div></div>
     <div class="chart" id="input-chart"></div>
   </div>
@@ -113,8 +113,8 @@
 
 <section class="band" id="elements">
   <div class="wrap">
-    <h2>Как влияет число элементов детали</h2>
-    <p class="note">Строгое описание проверяли на v1s и 90 деталях с пошаговым построением. Число доступных примеров убывает с каждым шагом. Для свободного текста сгруппировали 373 отдельные детали. Наведите указатель на точку для просмотра числителя и знаменателя.</p>
+    <h2>Число элементов детали</h2>
+    <p class="note">По строгому описанию версия v1s строила 90 деталей по шагам. На каждом следующем шаге деталей меньше. Для свободного текста использовали другой набор из 373 деталей. Наведите указатель на точку, чтобы увидеть число верных решений и общее число заданий.</p>
     <div class="controls"><div class="chips" id="el-legend"></div></div>
     <div class="chart" id="el-chart"></div>
   </div>
@@ -122,8 +122,8 @@
 
 <section class="band alt" id="base">
   <div class="wrap">
-    <h2>Почему выбрали Qwen3.5-4B</h2>
-    <p class="note">Мы сравнили три модели в двух опытах. В первом было 44 задания с тремя примерами на нашем языке. Во втором каждую модель обучили на 5 000 парах из CAD-Coder и оценили на 242 заданиях. Qwen3.5-4B показала лучший результат в обоих опытах. Разница между двумя тестами не измеряет эффект дообучения.</p>
+    <h2>Выбор базовой модели Qwen3.5-4B</h2>
+    <p class="note">В первом испытании мы сравнили три модели на 44 заданиях. Каждая модель получила три примера на языке проекта. Перед вторым испытанием каждую модель дообучили на 5 000 парах из CAD-Coder. Затем модели получили 242 задания. В обоих испытаниях лидировала Qwen3.5-4B. Разные наборы заданий не позволяют оценить вклад дообучения.</p>
     <div class="chart short" id="base-chart"></div>
   </div>
 </section>
@@ -131,33 +131,33 @@
 <section class="band" id="astra">
   <div class="wrap">
     <h2>Корпус платы в SolidWorks</h2>
-    <p class="note">В опыте Board_Case мы сравнивали геометрию с конкретными STEP-файлами. IoU показывает отношение объёма пересечения двух тел к объёму их объединения. Значение, близкое к единице, может скрывать небольшое смещение крепления.</p>
+    <p class="note">В испытании Board_Case эталонами служили детали в формате STEP. Для расчёта IoU делят объём пересечения двух тел на объём их объединения. Даже при IoU около единицы крепление может сместиться.</p>
     <div class="tw" tabindex="0" role="region" aria-label="Результаты по деталям корпуса">
       <table class="t cases">
         <thead>
           <tr><th scope="col">Задание</th><th scope="col">4B · v1x-dpo</th><th scope="col">4B · v1y</th><th scope="col">Agent v2 · 35B и 4B</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Фланец 100 × 60 × 8 мм</th><td>IoU 1,000. Генерация 2,5 с, правка длины до 110 мм ещё 1,1 с.</td><td>IoU 1,000 за 2,6 с.</td><td>IoU 1,000.</td></tr>
-          <tr><th scope="row">Крышка с рёбрами</th><td>IoU 0,993. Четыре отверстия смещены. После правки IoU 1,000.</td><td>IoU 1,000 за 3,6 с.</td><td>IoU 0,966 за 95 с по пересказу без координат рёбер.</td></tr>
-          <tr><th scope="row">Корпус с 93 гранями</th><td>Отказ при одном запросе. По шагам IoU 0,857.</td><td>IoU 0,9999 за 9,4 с.</td><td>IoU 0,9999 за 75 с.</td></tr>
-          <tr><th scope="row">Снимок с размерами</th><td colspan="2">Текстовые модели не принимали изображения.</td><td>IoU 0,955 за 136 с.</td></tr>
-          <tr><th scope="row">Правка готовой крышки STEP</th><td colspan="2">Эти режимы работали только с текстом.</td><td>IoU 1,000 при изменении толщины и диаметра отверстий.</td></tr>
-          <tr><th scope="row">Две детали по видам платы</th><td colspan="2">Обе версии рассчитаны на запрос об одной детали.</td><td>За 4 мин 04 с получены корпус и крышка. IoU 0,9936 и 1,0000 соответственно.</td></tr>
+          <tr><th scope="row">Фланец 100 × 60 × 8 мм</th><td>IoU 1,000. Расчёт программы занял 2,5 с. Изменение длины до 110 мм заняло ещё 1,1 с.</td><td>IoU 1,000 за 2,6 с.</td><td>IoU 1,000.</td></tr>
+          <tr><th scope="row">Крышка с рёбрами</th><td>IoU 0,993. Четыре отверстия смещены. После правки IoU 1,000.</td><td>IoU 1,000 за 3,6 с.</td><td>IoU 0,966 за 95 с. В пересказе задания нет координат рёбер.</td></tr>
+          <tr><th scope="row">Корпус с 93 гранями</th><td>Первый запрос не дал детали. При построении по шагам IoU 0,857.</td><td>IoU 0,9999 за 9,4 с.</td><td>IoU 0,9999 за 75 с.</td></tr>
+          <tr><th scope="row">Снимок с размерами</th><td colspan="2">Обе версии принимали только текст.</td><td>IoU 0,955 за 136 с.</td></tr>
+          <tr><th scope="row">Правка готовой крышки STEP</th><td colspan="2">Обе версии принимали только текст.</td><td>IoU 1,000 при изменении толщины и диаметра отверстий.</td></tr>
+          <tr><th scope="row">Две детали по видам платы</th><td colspan="2">Обе версии строили одну деталь за запрос.</td><td>За 4 мин 04 с система построила корпус и крышку. Для корпуса IoU равен 0,9936. Для крышки IoU равен 1,0000.</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="foot">Это отдельные примеры с разными входными данными. Время относится к соответствующему этапу эксперимента. Полное время работы инженера не замеряли.</p>
-    <h3>Опыт с облачным агентом</h3>
-    <p class="note">В журнале агент обозначен как GPT-6.3 Astra. Через COM API он построил фланец в SolidWorks за 6 мин 13 с и 37-компонентную сборку за 13 мин 31 с. Локально измеряли генерацию программы фланца и построение двух деталей корпуса. Состав работ различался, поэтому по этим временам нельзя вычислить ускорение.</p>
+    <p class="foot">Входные данные различались. В таблице указано время отдельных операций. Полное время работы инженера не измеряли.</p>
+    <h3>Испытание облачного агента</h3>
+    <p class="note">В журнале указано имя GPT-6.3 Astra. Агент управлял SolidWorks через программный интерфейс (COM API). Он построил фланец за 6 мин 13 с. Сборка из 37 компонентов заняла 13 мин 31 с. Для локальной системы измеряли время расчёта программы фланца и построения двух деталей корпуса. Разный объём работ не позволяет сравнить скорость.</p>
     <aside class="context">
-      <h3>Как обнаружили слияние корпуса и крышки</h3>
-      <p>В первой версии многотельной детали объём почти совпадал с планом, однако одна из операций объединила корпус и крышку. На выходе получили одно тело вместо двух. Мы ограничили область операции телом крышки. При повторной проверке 19 декабря SolidWorks вернул два тела, прошли 14 сверок операций.</p>
+      <h3>Проверка числа тел</h3>
+      <p>В первой версии операция объединила корпус и крышку в одно тело. Общий объём почти совпал с планом. Мы ограничили действие операции крышкой. При повторной проверке 19 декабря SolidWorks создал два тела. Все 14 проверок операций прошли.</p>
     </aside>
     <div class="gallery">
       <figure>
         <a href="assets/img/cmp_astra_inside.jpg"><img src="assets/img/cmp_astra_inside.jpg" loading="lazy" width="960" height="690" alt="Открытый корпус и плата в SolidWorks в опыте с облачным агентом"></a>
-        <figcaption>Облачный агент. Вид 37-компонентной сборки со снятой крышкой.</figcaption>
+        <figcaption>Облачный агент. Сборка из 37 компонентов без крышки.</figcaption>
       </figure>
       <figure>
         <a href="assets/img/cmp_v1y_inside.jpg"><img src="assets/img/cmp_v1y_inside.jpg" loading="lazy" width="960" height="522" alt="Плата контроллера на стойках внутри корпуса"></a>
@@ -169,15 +169,15 @@
       </figure>
       <figure>
         <a href="assets/img/cmp_v1y_closed.jpg"><img src="assets/img/cmp_v1y_closed.jpg" loading="lazy" width="960" height="522" alt="Собранный корпус с крышкой"></a>
-        <figcaption>Крышка установлена с тремя сопряжениями SolidWorks.</figcaption>
+        <figcaption>Три сопряжения SolidWorks задают положение крышки.</figcaption>
       </figure>
       <figure>
         <a href="assets/img/cmp_v1y_multibody.jpg"><img src="assets/img/cmp_v1y_multibody.jpg" loading="lazy" width="960" height="522" alt="Ранний опыт построения корпуса и крышки в одном документе"></a>
-        <figcaption>Ранняя попытка. Изображение выглядело верным, но при проверке обнаружилось одно тело.</figcaption>
+        <figcaption>Первая версия. Корпус и крышка образуют одно тело.</figcaption>
       </figure>
       <figure>
         <a href="assets/img/agent_v2_t3_step_mod.jpg"><img src="assets/img/agent_v2_t3_step_mod.jpg" loading="lazy" width="840" height="840" alt="Построенная по STEP крышка с изменёнными отверстиями"></a>
-        <figcaption>Правка STEP в Agent v2. Толщина увеличена с 3 до 4 мм, диаметр отверстий с 3,6 до 4,5 мм.</figcaption>
+        <figcaption>Правка STEP в Agent v2. Толщина выросла с 3 до 4 мм. Диаметр отверстий вырос с 3,6 до 4,5 мм.</figcaption>
       </figure>
     </div>
   </div>
@@ -186,39 +186,39 @@
 <section class="band alt" id="links">
   <div class="wrap">
     <h2>Данные и источники</h2>
-    <p class="note">В исходных CSV сохранены формулировки и пометки авторов на дату опытов. Для интерпретации исторических цифр используйте пояснения на этой странице.</p>
+    <p class="note">Файлы CSV содержат таблицы с исходными названиями и комментариями авторов.</p>
     <div class="downloads">
       <a href="data/ctb.csv" download>CADTestBench</a>
       <a href="data/versions.csv" download>Версии</a>
       <a href="data/input_modes.csv" download>Описания и попытки</a>
       <a href="data/elements.csv" download>Элементы</a>
-      <a href="data/base.csv" download>Основа</a>
+      <a href="data/base.csv" download>Базовая модель</a>
     </div>
     <div class="tw" tabindex="0" role="region" aria-label="Ссылки на модели и наборы данных">
       <table class="t links">
         <thead><tr><th>Что</th><th>Ссылки</th><th>Лицензия</th><th>Как использовали</th></tr></thead>
         <tbody>
           <tr><td>Qwen3.5-4B</td><td><a href="https://huggingface.co/Qwen/Qwen3.5-4B">Hugging Face</a></td><td>Apache 2.0</td><td>основа всех наших версий</td></tr>
-          <tr><td>Qwen3-VL-4B-Instruct</td><td><a href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct">Hugging Face</a></td><td>Apache 2.0</td><td>кандидат в основу</td></tr>
-          <tr><td>Qwen3.5-2B</td><td><a href="https://huggingface.co/Qwen/Qwen3.5-2B">Hugging Face</a></td><td>Apache 2.0</td><td>кандидат в основу</td></tr>
+          <tr><td>Qwen3-VL-4B-Instruct</td><td><a href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct">Hugging Face</a></td><td>Apache 2.0</td><td>кандидат на роль базовой модели</td></tr>
+          <tr><td>Qwen3.5-2B</td><td><a href="https://huggingface.co/Qwen/Qwen3.5-2B">Hugging Face</a></td><td>Apache 2.0</td><td>кандидат на роль базовой модели</td></tr>
           <tr><td>FutureCAD-7B</td><td><a href="https://huggingface.co/jhlee11/FutureCAD-7B">Hugging Face</a> · <a href="https://github.com/JohanStackk/FutureCAD">GitHub</a></td><td>Apache 2.0</td><td>сравнение</td></tr>
-          <tr><td>IterCAD-RL 4B</td><td><a href="https://huggingface.co/KnowledgeXLab/IterCAD-RL">Hugging Face</a> · <a href="https://arxiv.org/abs/2606.13368">arXiv</a></td><td>Apache 2.0</td><td>сравнение (SFT+RL на Qwen3.5-4B)</td></tr>
-          <tr><td>Qwen3.6-35B-A3B</td><td><a href="https://huggingface.co/Qwen">Hugging Face</a> · <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></td><td>Apache 2.0</td><td>локальный пересказ шаблонных русских ТЗ (--cpu-moe)</td></tr>
+          <tr><td>IterCAD-RL 4B</td><td><a href="https://huggingface.co/KnowledgeXLab/IterCAD-RL">Hugging Face</a> · <a href="https://arxiv.org/abs/2606.13368">arXiv</a></td><td>Apache 2.0</td><td>сравнение с версией Qwen3.5-4B после обучения на примерах и с подкреплением</td></tr>
+          <tr><td>Qwen3.6-35B-A3B</td><td><a href="https://huggingface.co/Qwen">Hugging Face</a> · <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></td><td>Apache 2.0</td><td>пересказ типовых ТЗ на русском языке с параметром <code>--cpu-moe</code></td></tr>
           <tr><td>CAD-Coder 7B</td><td><a href="https://huggingface.co/gudo7208/CAD-Coder">Hugging Face</a> · <a href="https://github.com/gudo7208/CAD-Coder">GitHub</a></td><td>Apache 2.0</td><td>сравнение</td></tr>
           <tr><td>Text-to-CadQuery 7B и 3B</td><td><a href="https://huggingface.co/ricemonster/Text-to-CadQuery-Qwen2.5-7B">7B</a> · <a href="https://huggingface.co/ricemonster/Text-to-CadQuery-Qwen2.5-3B">3B</a> · <a href="https://github.com/Text-to-CadQuery/Text-to-CadQuery">GitHub</a></td><td>не указана</td><td>сравнение</td></tr>
           <tr><td>CADFS-2B</td><td><a href="https://huggingface.co/VladPyatov/CADFS-2B">Hugging Face</a></td><td>MIT</td><td>сравнение, через наш конвертер</td></tr>
           <tr><td>cadrille 2B</td><td><a href="https://huggingface.co/maksimko123/cadrille">Hugging Face</a> · <a href="https://github.com/col14m/cadrille">GitHub</a></td><td>веса CC-BY-NC 4.0</td><td>сравнение</td></tr>
-          <tr><td>CAD-Coder, датасет</td><td><a href="https://huggingface.co/datasets/gudo7208/CAD-Coder">Hugging Face</a></td><td>Apache 2.0</td><td>пробное дообучение</td></tr>
-          <tr><td>CADFS, датасет</td><td><a href="https://huggingface.co/datasets/VladPyatov/CADFS">Hugging Face</a></td><td>CC-BY 4.0</td><td>реальные детали Onshape, переведены в наш язык</td></tr>
-          <tr><td>CADmium-ds</td><td><a href="https://huggingface.co/datasets/chandar-lab/CADmium-ds">Hugging Face</a></td><td>не указана, описания GPT-4.1</td><td>детали DeepCAD, переведены в наш язык</td></tr>
+          <tr><td>CAD-Coder, набор данных</td><td><a href="https://huggingface.co/datasets/gudo7208/CAD-Coder">Hugging Face</a></td><td>Apache 2.0</td><td>пробное дообучение</td></tr>
+          <tr><td>CADFS, набор данных</td><td><a href="https://huggingface.co/datasets/VladPyatov/CADFS">Hugging Face</a></td><td>CC-BY 4.0</td><td>описания деталей Onshape на языке проекта</td></tr>
+          <tr><td>CADmium-ds</td><td><a href="https://huggingface.co/datasets/chandar-lab/CADmium-ds">Hugging Face</a></td><td>не указана, описания GPT-4.1</td><td>описания деталей DeepCAD на языке проекта</td></tr>
           <tr><td>CADTestBench</td><td><a href="https://huggingface.co/datasets/dimitrismallis/CADTestBench">Hugging Face</a> · <a href="https://arxiv.org/abs/2605.07807">arXiv</a></td><td>MIT</td><td>внешний тест</td></tr>
-          <tr><td>Unsloth</td><td><a href="https://github.com/unslothai/unsloth">GitHub</a></td><td>Apache 2.0</td><td>дообучение LoRA</td></tr>
+          <tr><td>Unsloth</td><td><a href="https://github.com/unslothai/unsloth">GitHub</a></td><td>Apache 2.0</td><td>дообучение методом LoRA</td></tr>
           <tr><td>vLLM</td><td><a href="https://github.com/vllm-project/vllm">GitHub</a></td><td>Apache 2.0</td><td>запуск модели</td></tr>
           <tr><td>CadQuery</td><td><a href="https://github.com/CadQuery/cadquery">GitHub</a></td><td>Apache 2.0</td><td>проверка геометрии</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="foot"><a href="https://github.com/Antizames/cad-llm-results/tree/main/data">История данных на GitHub</a> · <a href="#top">К началу</a> · <a href="./">К обзору проекта</a></p>
+    <p class="foot"><a href="https://github.com/Antizames/cad-llm-results/tree/main/data">История данных на GitHub</a> · <a href="#top">К началу</a> · <a href="./">К графикам</a></p>
   </div>
 </section>
 

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = q => document.querySelector(q);
-  const labels = ['ru','external','para','geometry','sw'];
+  const labels = ['ru','external','para','geometry','sw','summary'];
   // Each date is the date of the corresponding report in December 2026.
   // Russian tasks. Columns are day, model, change, single answer, selected answer, candidate count.
   const ru = [
@@ -76,7 +76,7 @@
       points:ru.map(r=>[date(r[0]),r[3],r[4]]),total:80,step:10,
       header:['Дата','Модель','Изменение','Первый ответ','Вариантов','После отбора'],numeric:3,
       rows:ru.map(([d,v,c,a,b,n])=>[date(d),v,c,label(a,80),n||'—',label(b,80)]),
-      note:'Даты отчётов. С 15.12 отбор из 8 вариантов вместо 4. С 19.12 при ошибке возможен повторный запрос. Прочерк — нет замера.',
+      note:'С 15.12 система выбирает из 8 вариантов вместо 4. С 19.12 она может повторить запрос при ошибке. Прочерк означает отсутствие замера.',
       extra:'<a href="#geometry">19.12 · Проверка тех же ответов без повторной генерации →</a>'
     },
     external:{
@@ -84,7 +84,7 @@
       points:external.map((r,i)=>[tick(r,i),r[4],r[3]]),total:194,step:40,
       header:['Дата','Модель','Изменение','Построено','Решено','Решено, %'],numeric:3,
       rows:external.map(([d,v,c,a,b],i)=>[tick(external[i],i),v,c,b,a,pct(a,194)]),
-      note:'Один ответ на задание. Построенная деталь может не пройти проверку размеров. На 02.12 показаны базовая модель¹ и версия с генератором².',
+      note:'Один ответ на задание. Зачёт требует прохождения всех проверок. На 02.12 показаны базовая модель¹ и версия с генератором².',
       extra:'<a href="archive.html#ctb">Сравнение с другими моделями →</a>'
     },
     para:{
@@ -92,14 +92,14 @@
       points:para.map((r,i)=>[tick(r,i),r[3]]),total:373,step:75,
       header:['Дата','Модель','Изменение','Верно','Доля верных'],numeric:3,
       rows:para.map(([d,v,c,a],i)=>[tick(para[i],i),v,c,a,pct(a,373)]),
-      note:'Свободные описания отложенных деталей. На 02.12 показаны версии до¹ и после² добавления свободных формулировок.'
+      note:'Тест содержит описания деталей вне набора обучения. На 02.12 показаны версии до¹ и после² добавления свободных формулировок.'
     },
     geometry:{
       title:'19.12 · Проверка геометрии на 80 заданиях',legend:['До исправлений','После исправлений'],
       points:replay.map(r=>r.slice(0,3)),total:80,bars:true,
       header:['Модель','Верно до','Верно после','Ошибочно допущено','Остановлено','Медиана¹'],numeric:1,
       rows:replay.map(([v,a,b,x,y,t])=>[v,label(a,80),label(b,80),x+' → '+y,(80-a-x)+' → '+(80-b-y),t+' с']),
-      note:'Повтор на сохранённых ответах после доработки правил. ¹ Время исходного расчёта без запуска SolidWorks.',
+      note:'Мы применили новые правила к сохранённым ответам. ¹ Время исходного расчёта без запуска SolidWorks.',
       extra:'<p>Обучение двух версий v3 заняло 9 ч 23 мин. Рабочая модель осталась прежней — v1z-soup50.</p>'
     },
     sw:{
@@ -107,8 +107,8 @@
       points:sw.map(r=>r.slice(0,3)),total:12,bars:true,
       header:['Серия','Верно впервые','Неверно впервые','Нет детали','Верно на повторе'],numeric:1,
       rows:sw.map(([name,a,b,x,y])=>[name,a,x,y,b]),
-      note:'Между сериями менялся код. В SolidWorks проверили все 24 плана после доработок на этих же заданиях.',
-      extra:'<p>SolidWorks · 16 построений, 8 правок с отменой, 40 документов, 128 сверок операций.</p><p>Контроль ошибок · 6 из 12 внесённых ошибок заблокированы, остальные 6 переданы на ручную проверку.</p><details><summary>Результат по каждой детали</summary><div id="case-list"></div></details><a href="parts.html">Три примера правок и STEP →</a>'
+      note:'Между сериями мы изменили код. После доработки мы проверили все 24 плана в SolidWorks на тех же заданиях.',
+      extra:'<p>SolidWorks · 16 построений, 8 правок с отменой, 40 документов, 128 сверок операций.</p><p>Мы внесли 12 ошибок. Система заблокировала 6 решений. Остальные 6 решений она передала инженеру.</p><details><summary>Результат по каждой детали</summary><div id="case-list"></div></details><a href="parts.html">Три примера правок и STEP →</a>'
     }
   };
 
@@ -186,6 +186,20 @@
     for(const link of links){
       if(link.hash==='#'+current)link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
+    }
+    const summary=current==='summary';
+    $('#charts').hidden=summary;
+    $('#summary-report').hidden=!summary;
+    if(summary){
+      for(const grid of document.querySelectorAll('.summary-grid.times')){
+        for(const tr of grid.tBodies[0].rows){
+          for(const cell of tr.cells)cell.dataset.col=grid.tHead.rows[0].cells[cell.cellIndex].textContent;
+        }
+      }
+      $('#download').href='data/summary.csv';
+      $('#download').download='cad-summary-2026-12.csv';
+      window.scrollTo(0,0);
+      return;
     }
     $('#title').textContent=data.title;
     $('#legend').innerHTML=data.legend.map((t,i)=>'<span class="'+(i===0&&data.legend.length>1?'baseline':'result')+'">'+t+'</span>').join('');
